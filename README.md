@@ -31,6 +31,7 @@ Other useful commands:
 
 ```bash
 npm run lint     # Check code with ESLint
+npm test         # Run the tests (needs Node.js 24)
 ```
 
 ---
@@ -88,6 +89,12 @@ email, the lead email's **reply-to** is set to them, so you can reply directly.
 > says "thank you", but the request is only written to the server log — on
 > Vercel that means you would never see it. Send yourself a test request after
 > launch to confirm it arrives.
+
+**Saving leads in your CRM too (optional).** Set `CRM_INTAKE_URL` (the CRM's
+`https://` address for website leads) and `CRM_INTAKE_SECRET`. Each request is
+then also saved in the CRM. If the CRM did not take one, the subject of its email
+starts with **NOT SAVED TO CRM:** so you can add it by hand. With either setting
+missing, nothing is sent to the CRM.
 
 Prefer a different service (SendGrid, Postmark, a Zapier webhook, your CRM)?
 Swap the call inside `deliverLead()` in the same file. Never put API keys

@@ -471,6 +471,12 @@ export const fundingPrograms: {
   },
 ];
 
+/**
+ * The text beside the consent box on the consultation form. It is also stored with each lead as what the person agreed
+ * to.
+ */
+export const consultationConsentWording = "I agree to be contacted about my consultation request.";
+
 // ---------------------------------------------------------------------------
 //  FREQUENTLY ASKED QUESTIONS
 // ---------------------------------------------------------------------------

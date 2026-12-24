@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { buildCrmBody, crmSettings, isSubmissionId, sendToCrm } from "@/lib/crm";
 import { siteConfig } from "@/lib/site";
 
 /**
@@ -31,8 +32,18 @@ import { siteConfig } from "@/lib/site";
  *  If RESEND_API_KEY is not set, the endpoint still accepts submissions and
  *  logs them to the server (so nothing is lost), and returns success — this
  *  keeps the form working before email is configured.
+ *
+ *  THE CRM (optional): with CRM_INTAKE_URL (an https address) and
+ *  CRM_INTAKE_SECRET both set, each lead is also saved in the CRM. The visitor
+ *  then sees success when the CRM or the email accepted the lead, and the
+ *  email's subject starts "NOT SAVED TO CRM:" when the CRM did not. Without
+ *  RESEND_API_KEY, only the CRM can accept it.
  * ---------------------------------------------------------------------------
  */
+
+/** Seconds the host gives a request. The CRM gets 5 of them and the email 10. */
+export const maxDuration = 30;
+const EMAIL_LIMIT_MS = 10_000;
 
 interface Lead {
   name: string;
@@ -109,14 +120,14 @@ function buildEmail(lead: Lead): { subject: string; text: string; html: string }
   return { subject, text, html };
 }
 
-async function deliverLead(lead: Lead): Promise<void> {
+async function deliverLead(lead: Lead, subjectPrefix = ""): Promise<"sent" | "logged"> {
   // No key configured yet: log so the lead isn't lost, and succeed.
   if (!RESEND_API_KEY) {
     console.info(
       `[consultation-request] RESEND_API_KEY not set — logging lead for ${siteConfig.companyName}:`,
       JSON.stringify(lead)
     );
-    return;
+    return "logged";
   }
 
   const resend = new Resend(RESEND_API_KEY);
@@ -125,7 +136,7 @@ async function deliverLead(lead: Lead): Promise<void> {
   const { error } = await resend.emails.send({
     from: LEAD_FROM_EMAIL,
     to: [LEAD_TO_EMAIL],
-    subject,
+    subject: subjectPrefix + subject,
     text,
     html,
     // Let the business reply straight to the customer when an email is given.
@@ -134,6 +145,20 @@ async function deliverLead(lead: Lead): Promise<void> {
 
   if (error) {
     throw new Error(error.message || "Resend send failed");
+  }
+  return "sent";
+}
+
+/** The promise's result, or an error when it takes too long. */
+async function withinLimit<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("The email took too long")), ms);
+  });
+  try {
+    return await Promise.race([promise, limit]);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -156,6 +181,9 @@ export async function POST(request: Request) {
   const postal = typeof body.postal === "string" ? body.postal.trim() : "";
   const consent = body.consent;
 
+  const submissionId = body.submissionId;
+  const crm = crmSettings(process.env);
+
   const errors: string[] = [];
   if (!name) errors.push("name");
   if (!phone || phone.replace(/[^0-9]/g, "").length < 7) errors.push("phone");
@@ -164,6 +192,7 @@ export async function POST(request: Request) {
     errors.push("postal");
   }
   if (!consent || consent === "false") errors.push("consent");
+  if (crm && !isSubmissionId(submissionId)) errors.push("submissionId");
 
   if (errors.length > 0) {
     return NextResponse.json(
@@ -182,10 +211,29 @@ export async function POST(request: Request) {
     message: typeof body.message === "string" ? body.message.trim() : undefined,
   };
 
+  // The CRM goes first: the email's subject says whether it has the lead.
+  let saved = false;
+  if (crm && isSubmissionId(submissionId)) {
+    const userAgent = request.headers.get("user-agent");
+    const crmBody = buildCrmBody({ submissionId, lead, visit: body, userAgent, now: new Date() });
+    saved = (await sendToCrm(crmBody, crm)) === "saved";
+    if (!saved) console.error("Lead not saved to CRM");
+  }
+
+  let accepted = saved;
   try {
-    await deliverLead(lead);
+    if (crm) {
+      const sending = deliverLead(lead, saved ? "" : "NOT SAVED TO CRM: ");
+      if ((await withinLimit(sending, EMAIL_LIMIT_MS)) === "sent") accepted = true;
+    } else {
+      await deliverLead(lead);
+      accepted = true;
+    }
   } catch (err) {
     console.error("[consultation-request] Failed to deliver lead:", err);
+  }
+
+  if (!accepted) {
     return NextResponse.json(
       { ok: false, error: "Could not send your request. Please try again." },
       { status: 500 }

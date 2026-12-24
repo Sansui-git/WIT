@@ -1,0 +1,18 @@
+{
+  "submissionId": "3f2b8c1e-5a4d-4e6f-8a9b-0c1d2e3f4a5b",
+  "submittedAt": "2026-12-23T17:30:00.000Z",
+  "name": "Pat Example",
+  "phone": "780-555-0142",
+  "email": "pat@example.com",
+  "postal": "T5A 1B2",
+  "who": "My parent or relative",
+  "time": "Morning",
+  "message": "Mom needs a tub with a door.",
+  "consent": true,
+  "consentWording": "I agree to be contacted about my consultation request.",
+  "pageUrl": "https://bath.example.com/?utm_source=google&utm_medium=cpc&utm_campaign=Tubs&utm_term=walk+in+tub&utm_content=ad1&gclid=G-AbC_1&fbclid=F-xYz_2#consultation",
+  "gclid": "G-AbC_1",
+  "fbclid": "F-xYz_2",
+  "utm": { "source": "google", "medium": "cpc", "campaign": "Tubs", "term": "walk in tub", "content": "ad1" },
+  "userAgent": "ExampleBrowser/1.0"
+}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { phoneLink, phoneDisplay } from "@/lib/site";
+import { newSubmissionId, trackingValues } from "@/lib/leadOrigin";
+import { consultationConsentWording, phoneLink, phoneDisplay } from "@/lib/site";
 import Icon from "./Icon";
 import styles from "./ConsultationForm.module.css";
 
@@ -21,6 +22,8 @@ export default function ConsultationForm() {
     "idle"
   );
   const summaryRef = useRef<HTMLDivElement>(null);
+  // The same for every send of this form, so that a double-click or a retry is seen as one request.
+  const submissionId = useRef<string | null>(null);
 
   function validate(data: FormData): Errors {
     const next: Errors = {};
@@ -69,7 +72,14 @@ export default function ConsultationForm() {
 
     setStatus("submitting");
     try {
-      const payload = Object.fromEntries(data.entries());
+      submissionId.current ??= newSubmissionId();
+      const pageUrl = window.location.href;
+      const payload = {
+        ...Object.fromEntries(data.entries()),
+        ...trackingValues(pageUrl),
+        pageUrl,
+        submissionId: submissionId.current,
+      };
       const res = await fetch("/api/consultation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -274,7 +284,7 @@ export default function ConsultationForm() {
           aria-describedby={errors.consent ? "err-consent" : undefined}
         />
         <label htmlFor="field-consent">
-          I agree to be contacted about my consultation request.{" "}
+          {consultationConsentWording}{" "}
           <span className={styles.req}>*</span>
         </label>
       </div>
