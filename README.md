@@ -92,9 +92,9 @@ email, the lead email's **reply-to** is set to them, so you can reply directly.
 
 **Saving leads in your CRM too (optional).** Set `CRM_INTAKE_URL` (the CRM's
 `https://` address for website leads) and `CRM_INTAKE_SECRET`. Each request is
-then also saved in the CRM. If the CRM did not take one, the subject of its email
-starts with **NOT SAVED TO CRM:** so you can add it by hand. With either setting
-missing, nothing is sent to the CRM.
+then also saved in the CRM. This is off unless both are set. If the subject of a
+lead's email starts with **NOT SAVED TO CRM:**, the CRM did not confirm that it
+has the lead: check there, and add it by hand if it is missing.
 
 Prefer a different service (SendGrid, Postmark, a Zapier webhook, your CRM)?
 Swap the call inside `deliverLead()` in the same file. Never put API keys

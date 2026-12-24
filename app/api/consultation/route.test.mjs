@@ -5,7 +5,7 @@ import { beforeEach, test } from "node:test";
 import { CRM_SECRET, CRM_URL, crmFailures, crmSaved, submission } from "../../../testing/submission.mjs";
 
 const example = JSON.parse(readFileSync(new URL("../../../testing/crm-body-example.json", import.meta.url), "utf8"));
-const USUAL_SUBJECT = "New consultation request — Pat Example";
+const USUAL_SUBJECT = "New consultation request — Pat Example (Walk-in shower)";
 const RESEND_URL = "https://api.resend.com/emails";
 
 // The mail settings are read when the route loads. Invented key: every request goes to the fake `fetch` below.
@@ -116,6 +116,23 @@ test("the same submission id is sent on a retry", async () => {
   assert.deepEqual(forwarded().map((b) => b.submissionId), [submission.submissionId, submission.submissionId]);
 });
 
+test("without an id from the browser, the server makes one that a retry gets again", async () => {
+  for (const submissionId of [undefined, null, ""]) assert.deepEqual(await send({ submissionId }), ok);
+  await send({ submissionId: undefined, message: "Another request." });
+  const ids = forwarded().map((b) => b.submissionId);
+  assert.match(ids[0], /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
+  assert.deepEqual([ids[1], ids[2]], [ids[0], ids[0]]);
+  assert.notEqual(ids[3], ids[0]);
+});
+
+test("the email has the full message and the interest when the CRM gets a shortened message", async () => {
+  const message = "浴室".repeat(4000);
+  await send({ message, fbclid: "F".repeat(5000) });
+  assert.ok(Buffer.byteLength(crmCalls[0].body) <= 15_000);
+  assert.ok(emails[0].text.includes(`Message: ${message}`));
+  assert.ok(emails[0].text.includes("Interested in: Walk-in shower"));
+});
+
 test("the visitor sees success when only the CRM accepted the lead", async () => {
   mail = emailRefused;
   assert.deepEqual(await send(), ok);
@@ -150,13 +167,13 @@ test("the trap field forwards and emails nothing", async () => {
   assert.deepEqual([crmCalls, emails], [[], []]);
 });
 
-test("a submission the site refuses is not forwarded: unticked consent, invalid input, no usable submission id", async () => {
+test("a submission the site refuses is not forwarded: unticked consent, invalid input, a malformed submission id", async () => {
   const refused = [
     [{ consent: undefined }, "consent"],
     [{ consent: "false" }, "consent"],
     [{ name: " " }, "name"],
     [{ phone: "555" }, "phone"],
-    [{ submissionId: undefined }, "submissionId"],
+    [{ submissionId: 5 }, "submissionId"],
     [{ submissionId: "abc" }, "submissionId"],
   ];
   for (const [over, field] of refused) {

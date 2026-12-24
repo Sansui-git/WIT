@@ -4,6 +4,7 @@ export const submission = {
   phone: "780-555-0142",
   email: "pat@example.com",
   postal: "t5a 1b2",
+  interest: "Walk-in shower",
   who: "My parent or relative",
   time: "Morning",
   message: "Mom needs a tub with a door.",

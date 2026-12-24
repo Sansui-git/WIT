@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { buildCrmBody, crmSettings, isSubmissionId, sendToCrm } from "@/lib/crm";
+import { buildCrmBody, crmSettings, isSubmissionId, sendToCrm, submissionIdFor } from "@/lib/crm";
 import { siteConfig } from "@/lib/site";
 
 /**
@@ -185,7 +185,8 @@ export async function POST(request: Request) {
   const postal = typeof body.postal === "string" ? body.postal.trim() : "";
   const consent = body.consent;
 
-  const submissionId = body.submissionId;
+  // Null when the browser sent none.
+  const givenId = body.submissionId || null;
   const crm = crmSettings(process.env);
 
   const errors: string[] = [];
@@ -196,7 +197,7 @@ export async function POST(request: Request) {
     errors.push("postal");
   }
   if (!consent || consent === "false") errors.push("consent");
-  if (crm && !isSubmissionId(submissionId)) errors.push("submissionId");
+  if (crm && givenId !== null && !isSubmissionId(givenId)) errors.push("submissionId");
 
   if (errors.length > 0) {
     return NextResponse.json(
@@ -218,9 +219,11 @@ export async function POST(request: Request) {
 
   // The CRM goes first: the email's subject says whether it has the lead.
   let saved = false;
-  if (crm && isSubmissionId(submissionId)) {
+  if (crm) {
+    const now = new Date();
+    const submissionId = isSubmissionId(givenId) ? givenId : submissionIdFor(lead, now);
     const userAgent = request.headers.get("user-agent");
-    const crmBody = buildCrmBody({ submissionId, lead, visit: body, userAgent, now: new Date() });
+    const crmBody = buildCrmBody({ submissionId, lead, visit: body, userAgent, now });
     saved = (await sendToCrm(crmBody, crm)) === "saved";
     if (!saved) console.error("Lead not saved to CRM");
   }

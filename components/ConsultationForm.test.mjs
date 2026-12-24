@@ -27,7 +27,7 @@ const { consultationConsentWording } = await import("../lib/site.ts");
 const mount = () => (slots = []);
 const render = () => ((next = 0), ConsultationForm());
 const typed = Object.fromEntries(
-  ["name", "phone", "email", "postal", "who", "time", "message", "company", "consent"].map((k) => [k, submission[k]])
+  ["name", "phone", "email", "postal", "interest", "who", "time", "message", "company", "consent"].map((k) => [k, submission[k]])
 );
 let sent, answer;
 globalThis.FormData = class extends Map {
@@ -63,18 +63,21 @@ test("values that are not in the page address are not sent", async () => {
   assert.deepEqual(Object.keys(sent[0]).sort(), [...Object.keys(typed), "pageUrl", "submissionId"].sort());
 });
 
-test("the ad values of the landing page are sent from another page, with that page's own address", async () => {
-  const items = {};
-  window.sessionStorage = { getItem: (k) => items[k] ?? null, setItem: (k, v) => void (items[k] = v) };
-  LandingMemory();
-  const pageUrl = "https://bath.example.com/request-a-consultation";
-  window.location = new URL(pageUrl);
-  LandingMemory();
-  await submit();
-  const { submissionId, ...rest } = sent[0];
-  const { submissionId: _, ...expected } = submission;
-  assert.deepEqual(rest, { ...expected, pageUrl });
-});
+for (const landing of ["/", "/walk-in-showers", "/tub-or-shower"]) {
+  test(`the ad values of a visitor who lands on ${landing} are sent from the request page, with that page's own address`, async () => {
+    window.location.pathname = landing;
+    const items = {};
+    window.sessionStorage = { getItem: (k) => items[k] ?? null, setItem: (k, v) => void (items[k] = v) };
+    LandingMemory();
+    const pageUrl = "https://bath.example.com/request-a-consultation";
+    window.location = new URL(pageUrl);
+    LandingMemory();
+    await submit();
+    const { submissionId, ...rest } = sent[0];
+    const { submissionId: _, ...expected } = submission;
+    assert.deepEqual(rest, { ...expected, pageUrl });
+  });
+}
 
 test("blocked sessionStorage does not break the page or the form", async () => {
   Object.defineProperty(window, "sessionStorage", {

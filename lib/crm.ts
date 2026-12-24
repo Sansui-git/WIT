@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { trackingKeys } from "@/lib/leadOrigin";
 import { consultationConsentWording } from "@/lib/site";
 
@@ -7,6 +8,21 @@ import { consultationConsentWording } from "@/lib/site";
  */
 
 const TIME_LIMIT_MS = 5000;
+/** The CRM refuses a body over 16 KB. */
+const MAX_BODY_BYTES = 15_000;
+const MAX_MESSAGE_LENGTH = 5000;
+const CUT_NOTE = " [cut: the full message is in the email]";
+
+export interface CrmLead {
+  name: string;
+  phone?: string;
+  email?: string;
+  postal?: string;
+  interest?: string;
+  who?: string;
+  time?: string;
+  message?: string;
+}
 
 export interface CrmSettings {
   url: string;
@@ -28,6 +44,19 @@ export function isSubmissionId(value: unknown): value is string {
   );
 }
 
+/**
+ * An id for a request that came without one. The same request on the same day in Alberta gets the same id, so that the
+ * CRM sees a retry as one lead.
+ */
+export function submissionIdFor(lead: CrmLead, now: Date): string {
+  const day = now.toLocaleDateString("en-CA", { timeZone: "America/Edmonton" });
+  const { name, phone, email, postal, interest, who, time, message } = lead;
+  const parts = [day, name, phone, email, postal, interest, who, time, message].map((part) => part ?? "");
+  const hex = createHash("sha256").update(JSON.stringify(parts)).digest("hex");
+  // Version 8 is for ids made in one's own way.
+  return hex.replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12}).*$/, "$1-$2-8$3-8$4-$5");
+}
+
 /** Text of at most `max` characters, or undefined (left out of the body) when there is none. */
 function given(value: unknown, max = 500): string | undefined {
   return typeof value === "string" && value !== "" ? value.slice(0, max) : undefined;
@@ -35,20 +64,11 @@ function given(value: unknown, max = 500): string | undefined {
 
 /**
  * The body the CRM accepts. Only for a lead whose consent box was ticked. Values are cut where the CRM would cut them,
- * because it refuses a body over 16 KB.
+ * and the message further when the body would still be too big.
  */
 export function buildCrmBody(input: {
   submissionId: string;
-  lead: {
-    name: string;
-    phone?: string;
-    email?: string;
-    postal?: string;
-    interest?: string;
-    who?: string;
-    time?: string;
-    message?: string;
-  };
+  lead: CrmLead;
   /** What the browser sent. Only the page address and the tracking values are taken from it. */
   visit: Record<string, unknown>;
   userAgent: string | null;
@@ -71,16 +91,35 @@ export function buildCrmBody(input: {
     interest: given(lead.interest),
     who: given(lead.who),
     time: given(lead.time),
-    message: given(lead.message, 5000),
+    message: given(lead.message, Infinity),
     consent: true,
     consentWording: consultationConsentWording,
-    pageUrl: given(visit.pageUrl, 2000) ?? "", // the CRM refuses a lead without this field
+    pageUrl: given(visit.pageUrl) ?? "", // the CRM refuses a lead without this field
     gclid: given(visit.gclid),
     fbclid: given(visit.fbclid, 5000),
     utm: Object.keys(utm).length > 0 ? utm : undefined,
     userAgent: given(userAgent),
   };
-  return Object.fromEntries(Object.entries(body).filter(([, value]) => value !== undefined));
+  return withFittingMessage(Object.fromEntries(Object.entries(body).filter(([, value]) => value !== undefined)));
+}
+
+/** The body with its message as it is when that fits, or else with as much of it as does, and a note that it was cut. */
+function withFittingMessage(body: Record<string, unknown>): Record<string, unknown> {
+  const message = body.message;
+  if (typeof message !== "string") return body;
+  const fits = (text: string) =>
+    text.length <= MAX_MESSAGE_LENGTH &&
+    Buffer.byteLength(JSON.stringify({ ...body, message: text })) <= MAX_BODY_BYTES;
+  if (fits(message)) return body;
+  // Half of an emoji at the end is dropped.
+  const cutAt = (length: number) => message.slice(0, length).replace(/[\uD800-\uDBFF]$/, "") + CUT_NOTE;
+  let [low, high] = [0, Math.min(message.length, MAX_MESSAGE_LENGTH)];
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (fits(cutAt(middle))) low = middle;
+    else high = middle - 1;
+  }
+  return { ...body, message: cutAt(low) };
 }
 
 /** Sends a lead to the CRM. Never throws. */
