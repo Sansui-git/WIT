@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import LandingMemory from "@/components/LandingMemory";
 import MobileActionBar from "@/components/MobileActionBar";
 import JsonLd from "@/components/JsonLd";
 import { siteConfig } from "@/lib/site";
@@ -63,6 +64,7 @@ export default function RootLayout({
   return (
     <html lang="en-CA">
       <body>
+        <LandingMemory />
         <JsonLd data={localBusinessSchema()} />
         <JsonLd data={websiteSchema()} />
         <a href="#main" className="skip-link">

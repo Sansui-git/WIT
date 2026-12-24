@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { newSubmissionId, trackingValues } from "@/lib/leadOrigin";
+import { newSubmissionId, visitValues } from "@/lib/leadOrigin";
 import { consultationConsentWording, phoneLink, phoneDisplay } from "@/lib/site";
 import Icon from "./Icon";
 import styles from "./ConsultationForm.module.css";
@@ -76,7 +76,7 @@ export default function ConsultationForm() {
       const pageUrl = window.location.href;
       const payload = {
         ...Object.fromEntries(data.entries()),
-        ...trackingValues(pageUrl),
+        ...visitValues(() => window.sessionStorage, pageUrl),
         pageUrl,
         submissionId: submissionId.current,
       };

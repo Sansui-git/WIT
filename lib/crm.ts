@@ -44,6 +44,7 @@ export function buildCrmBody(input: {
     phone?: string;
     email?: string;
     postal?: string;
+    interest?: string;
     who?: string;
     time?: string;
     message?: string;
@@ -67,6 +68,7 @@ export function buildCrmBody(input: {
     phone: given(lead.phone),
     email: given(lead.email),
     postal: given(lead.postal),
+    interest: given(lead.interest),
     who: given(lead.who),
     time: given(lead.time),
     message: given(lead.message, 5000),

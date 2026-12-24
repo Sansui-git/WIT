@@ -17,9 +17,11 @@ React.useState = (initial) => {
   const s = slot(initial);
   return [s.value, (value) => void (s.value = value)];
 };
+React.useEffect = (effect) => void effect();
 React.useRef = (initial) => (slot({ current: initial })).value;
 
 const { default: ConsultationForm } = await import("./ConsultationForm.tsx");
+const { default: LandingMemory } = await import("./LandingMemory.tsx");
 const { consultationConsentWording } = await import("../lib/site.ts");
 
 const mount = () => (slots = []);
@@ -59,6 +61,30 @@ test("values that are not in the page address are not sent", async () => {
   window.location = new URL("https://bath.example.com/request-a-consultation?gclid=&other=1");
   await submit();
   assert.deepEqual(Object.keys(sent[0]).sort(), [...Object.keys(typed), "pageUrl", "submissionId"].sort());
+});
+
+test("the ad values of the landing page are sent from another page, with that page's own address", async () => {
+  const items = {};
+  window.sessionStorage = { getItem: (k) => items[k] ?? null, setItem: (k, v) => void (items[k] = v) };
+  LandingMemory();
+  const pageUrl = "https://bath.example.com/request-a-consultation";
+  window.location = new URL(pageUrl);
+  LandingMemory();
+  await submit();
+  const { submissionId, ...rest } = sent[0];
+  const { submissionId: _, ...expected } = submission;
+  assert.deepEqual(rest, { ...expected, pageUrl });
+});
+
+test("blocked sessionStorage does not break the page or the form", async () => {
+  Object.defineProperty(window, "sessionStorage", {
+    get() {
+      throw new DOMException("denied", "SecurityError");
+    },
+  });
+  LandingMemory();
+  await submit();
+  assert.equal(sent[0].gclid, submission.gclid);
 });
 
 test("a double-click and a retry after an error send the same submission id, another form another one", async () => {
