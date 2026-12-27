@@ -14,6 +14,8 @@ export const siteConfig = {
   // ---- Business identity ---------------------------------------------------
   companyName: "Edmonton Walk-In Bath Experts",
   legalName: "Senior Safety Solutions Inc.",
+  // The name customers already know us by (Google profile, reviews, older site).
+  parentBrand: "Senior Safety Solutions",
   tagline: "Safer, more comfortable bathing for Edmonton seniors",
   shortDescription:
     "We supply and professionally install walk-in bathtubs and walk-in showers for seniors and people with mobility challenges across Edmonton and surrounding communities.",

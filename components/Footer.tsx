@@ -20,6 +20,7 @@ export default function Footer() {
           {/* Brand + contact */}
           <div>
             <p className={styles.brandName}>{siteConfig.companyName}</p>
+            <p className={styles.brandBy}>by {siteConfig.parentBrand}</p>
             <p className={styles.brandDesc}>{siteConfig.shortDescription}</p>
             <ul className={styles.contact}>
               <li>
