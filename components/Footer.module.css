@@ -29,6 +29,12 @@
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--on-dark);
+  margin-bottom: 0.15rem;
+}
+.brandBy {
+  color: var(--on-dark-soft);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
   margin-bottom: 0.6rem;
 }
 .brandDesc {

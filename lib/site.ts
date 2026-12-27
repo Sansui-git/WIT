@@ -14,14 +14,16 @@ export const siteConfig = {
   // ---- Business identity ---------------------------------------------------
   companyName: "Edmonton Walk-In Bath Experts",
   legalName: "Senior Safety Solutions Inc.",
+  // The name customers already know us by (Google profile, reviews, older site).
+  parentBrand: "Senior Safety Solutions",
   tagline: "Safer, more comfortable bathing for Edmonton seniors",
   shortDescription:
     "We supply and professionally install walk-in bathtubs and walk-in showers for seniors and people with mobility challenges across Edmonton and surrounding communities.",
 
   // ---- Contact -------------------------------------------------------------
-  phone: "780-289-2393",
+  phone: "780-499-2779",
   // Digits only, used for tel: links.
-  phoneHref: "+17802892393",
+  phoneHref: "+17804992779",
   email: "info@walkinbathexperts.com",
 
   // ---- Location & service area --------------------------------------------
