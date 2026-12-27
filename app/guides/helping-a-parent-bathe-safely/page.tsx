@@ -23,12 +23,13 @@ export default function ParentGuidePage() {
         <li>They bathe less often, or say they had one when they did not</li>
         <li>They hold the towel bar, the taps or the sink to steady themselves</li>
         <li>They wait until someone is home before they bathe</li>
-        <li>They have bruises they do not explain</li>
+        
         <li>They wash at the sink instead</li>
       </ul>
       <p>
-        One of these alone may mean nothing. Dizziness, a recent fall, or a
-        sudden change is a reason to talk to their doctor soon.
+        One of these alone may mean nothing. Bruises they cannot explain,
+        dizziness, a recent fall, or a sudden change are reasons to talk to
+        their doctor soon.
       </p>
 
       <h2>How to bring it up</h2>
@@ -77,8 +78,8 @@ export default function ParentGuidePage() {
           <strong>
             A <Link href="/walk-in-showers">walk-in shower</Link>
           </strong>{" "}
-          has a low step or none. It gives a helper more room, and works with a
-          walker or wheelchair.
+          has a low step or none, and gives a helper more room. With no step
+          at all, it can work with a walker or wheelchair.
         </li>
         <li>
           <strong>
@@ -97,7 +98,7 @@ export default function ParentGuidePage() {
       <h2>Paying for it</h2>
       <p>
         There is a provincial loan, a provincial grant and a federal tax
-        credit. In some cases a son or daughter can claim the{" "}
+        credit. In some cases a son or daughter may be able to claim the{" "}
         <Link href="/guides/home-accessibility-tax-credit">tax credit</Link>.
         The <Link href="/financing">financing page</Link> has them all.
       </p>

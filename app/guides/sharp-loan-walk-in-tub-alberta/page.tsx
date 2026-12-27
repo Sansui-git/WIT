@@ -40,11 +40,14 @@ export default function SharpGuidePage() {
         <li>There are no monthly payments. You can repay it early if you wish.</li>
         <li>
           It must be repaid when you sell the home, are no longer a registered
-          owner, or no longer live there as your main home.
+          owner, or no longer live there as your main home. It also comes due if you
+          die, though a spouse or partner aged 55 or older who owns the home
+          and lives there may be able to keep the loan.
         </li>
         <li>
           The interest rate is 4.45%, reviewed every April and October. It is
-          simple interest, charged only on the amount you borrowed.
+          simple interest, charged only on the amount you borrowed. It builds up until you
+          repay. On $40,000 that is about $1,780 a year.
         </li>
         <li>
           The province registers the loan against your land title. It is a
@@ -61,12 +64,15 @@ export default function SharpGuidePage() {
         <li>You are a Canadian citizen or permanent resident.</li>
         <li>
           You will still have at least 25% equity in the home after the loan,
-          based on its municipal assessed value.
+          based on its municipal assessed value. In other words, everything
+          owed against the home, including this loan, cannot be more than 75%
+          of that value.
         </li>
       </ul>
       <p>
         Some charges on a land title, such as a reverse mortgage, must be
-        removed before you can qualify.
+        removed before you can qualify. If you own a mobile or manufactured
+        home, you must also own the land it sits on.
       </p>
 
       <h2>How to apply, step by step</h2>
@@ -100,14 +106,28 @@ export default function SharpGuidePage() {
       <h2>Should you wait for approval before starting?</h2>
       <p>
         If you need the loan to pay for the work, waiting is the safer choice.
-        SHARP can also cover work you have already paid for, if it was done
-        within the 12 months before they receive your application. There is no
+        SHARP can also cover work you have already paid for, if it was finished and paid for within the 12 months before they
+        receive your application. You will need the receipts. There is no
         promise that you will be approved.
       </p>
       <p>
-        The program also describes cancellation rights if you sign a contract
-        and are then found not to be eligible. They have conditions and time
-        limits, so read that part of the official page before you sign.
+        If you sign a contract and are then turned down for the loan, you may be
+        able to cancel it. To keep that right:
+      </p>
+      <ul>
+        <li>Apply to SHARP within 45 days of signing the contract.</li>
+        <li>
+          Do not let any of the work or materials be delivered or installed
+          before you hear back.
+        </li>
+        <li>
+          Cancel within 30 days of being told you are not eligible. The
+          contractor must then refund you within 15 days.
+        </li>
+      </ul>
+      <p>
+        This right does not apply if you are approved and simply change your
+        mind.
       </p>
 
       <h2>If you do not qualify</h2>

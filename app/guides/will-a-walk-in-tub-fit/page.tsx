@@ -29,7 +29,8 @@ export default function FitGuidePage() {
       <h2>What to measure</h2>
       <p>You only need a tape measure and someone to hold the other end.</p>
       <ul>
-        <li>The length and width of your tub, from wall to wall</li>
+        <li>The length of your tub from wall to wall, and its width from the back
+          wall to the outside edge</li>
         <li>The clear width of the bathroom doorway, with the door open</li>
         <li>The narrowest part of the hallway, and any tight corner</li>
         <li>The width of the stairs, if the bathroom is not on the main floor</li>

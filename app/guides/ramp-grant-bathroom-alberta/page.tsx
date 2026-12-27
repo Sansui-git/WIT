@@ -46,25 +46,32 @@ export default function RampGuidePage() {
         <li>You are 65 or older and use a four-wheel walker on an ongoing basis.</li>
         <li>
           You have one of the conditions RAMP lists, such as MS, Parkinson&apos;s,
-          ALS, COPD, or a stroke you are not recovering from.
+          ALS, COPD, or a stroke you are not recovering from, and it is getting worse. RAMP looks at whether you are likely to need a wheelchair within 12 months.
         </li>
       </ul>
       <p>
         Your family income must also be under a limit: $36,900 for a single
         adult, or $46,500 for a couple with no dependent children. Larger
         families have higher limits. RAMP may make an exception if you are
-        within $1,200 of the limit. You can own, rent, or live with family.
+        within $1,200 of the limit. You can own, rent, or live with family. You must be a Canadian citizen or permanent resident who has lived in Alberta for 90 days in a row.
+      </p>
+      <p>
+        If you bought your home in the last 24 months, its value can matter
+        too. In Edmonton the limit is $420,000.
       </p>
 
       <h2>What it covers in a bathroom</h2>
       <p>The guidelines list these by name:</p>
       <ul>
         <li>
-          Shower stalls and wheel-in showers, with rules about size and the
-          height of the entrance
+          Shower stalls and wheel-in showers. A shower stall should be at least
+          35 by 60 inches inside, and there are limits on the height of the
+          entrance. That can be bigger than your old tub space, so check the
+          size with RAMP before you order.
         </li>
         <li>Seats, grab bars and handheld sprays as part of a shower</li>
-        <li>A cut-out in your existing bathtub, up to $1,000</li>
+        <li>A cut-out in your existing bathtub, up to $1,000. This is an opening
+          made in the side of the tub so you can step through.</li>
         <li>High-rise toilets and wheelchair-friendly sinks</li>
         <li>Wider doors, up to $3,000 for each door</li>
       </ul>
@@ -104,13 +111,15 @@ export default function RampGuidePage() {
           as it is now.
         </li>
         <li>
-          <strong>Fill in the application</strong> and add your most recent
-          Notice of Assessment. If you rent or live with family, the owner
+          <strong>Fill in the application</strong> and add the most recent
+          Notice of Assessment for you and your spouse or partner. If you rent or live with family, the owner
           signs a form. In a condo, you need a letter from the association.
         </li>
         <li>
           <strong>Send it in.</strong> The province says you should get a
-          letter with the decision within 30 days.
+          letter with the decision within 30 days. If anything is missing 60
+          days after you first apply, the application is cancelled. There is
+          no appeal, but you can apply again.
         </li>
         <li>
           <strong>Have the work done</strong> within 90 days of approval. Send
@@ -121,7 +130,8 @@ export default function RampGuidePage() {
       <p>
         RAMP can also look at work that has already been done, if your full
         application reaches them within 120 days of the day the work started.
-        There is no promise it will be approved, so applying first is safer.
+        You would pay the contractor yourself first, and there is no
+        promise it will be approved, so applying before the work is safer.
       </p>
 
       <h2>If the work costs more than the grant</h2>

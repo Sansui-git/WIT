@@ -36,7 +36,9 @@ export default function ConversionGuidePage() {
         <li>
           <strong>The hidden work.</strong> The drain and taps are changed to
           suit a shower, and solid backing goes into the walls for grab bars.
-          Any water damage behind the old tub shows up at this point.
+          Any water damage behind the old tub shows up at this point. In an
+          older home, the walls or floor may need to be tested for asbestos
+          before they are disturbed.
         </li>
         <li>
           <strong>The shower goes in:</strong> the base, the walls, the taps,

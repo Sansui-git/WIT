@@ -41,8 +41,7 @@ export default function TaxCreditGuidePage() {
       </p>
       <p>
         <strong>It only lowers tax you owe.</strong> If you owe no federal
-        tax, you do not get the credit as cash. In that case, a family member
-        may be able to claim it instead.
+        tax, you do not get the credit as cash. In that case, ask a tax preparer whether your spouse or another relative can claim it.
       </p>
 
       <h2>Who it is for</h2>
@@ -52,8 +51,7 @@ export default function TaxCreditGuidePage() {
         <li>eligible for the disability tax credit, at any age.</li>
       </ul>
       <p>
-        That person can claim it. So can a spouse, and some relatives who
-        support them, such as a son or daughter. The claim can be shared, but
+        That person can claim it. So can a spouse. A son, daughter or other close relative may be able to, but usually only if they can also claim certain other tax amounts for that person, such as the Canada caregiver amount. Helping a parent is not enough by itself. The claim can be shared, but
         the total for the home stays at $20,000. There are rules about who
         owns the home and who lives there.
       </p>
@@ -72,12 +70,15 @@ export default function TaxCreditGuidePage() {
         <li>Interest or other financing costs</li>
         <li>Work done mainly to raise the value of the home</li>
         <li>Your own labour, if you do the work yourself</li>
+        <li>
+          Work done by a relative, unless they are registered for GST/HST
+        </li>
       </ul>
 
       <h2>A rule that changed for 2026</h2>
       <p>
         Before 2026, one bill could be claimed under both this credit and the
-        medical expense credit. That ended on January 1, 2026. A tub or shower
+        medical expense credit. That ended on January 1, 2026. The CRA page may still show the 2025 rule. A tub or shower
         may fit under either one, so ask your tax preparer which is better for
         you.
       </p>
