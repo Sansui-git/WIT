@@ -15,6 +15,7 @@ import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import ConsultationCTA from "@/components/ConsultationCTA";
+import GoogleRating from "@/components/GoogleRating";
 import JsonLd from "@/components/JsonLd";
 import {
   breadcrumbSchema,
@@ -252,6 +253,9 @@ export default function TownPage({ params }: TownPageProps) {
             <div className="rule" />
           </div>
           <FaqAccordion items={town.faqs} />
+          <div className="mt-3">
+            <GoogleRating />
+          </div>
           <p className="text-center mt-2">
             More answers on our <Link href="/faq">frequently asked questions</Link>{" "}
             page.

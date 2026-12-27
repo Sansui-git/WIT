@@ -38,6 +38,17 @@ export const siteConfig = {
   // Live domain (used for SEO, sitemap, canonical URLs, and structured data).
   url: "https://www.walkinbathexperts.com",
 
+  // ---- Google ------------------------------------------------------------
+  // Our Google Business Profile. The rating and review count are typed in by
+  // hand: when they change on Google, update them here, with the month.
+  google: {
+    profileUrl: "https://g.page/r/CaTxxQaXwXH9EBM",
+    reviewUrl: "https://g.page/r/CaTxxQaXwXH9EBM/review",
+    rating: "4.9",
+    reviewCount: 33,
+    checked: "December 2026",
+  },
+
   // Business hours (used in structured data). Adjust to your real hours.
   hours: [
     { days: "Monday – Friday", time: "8:00 AM – 6:00 PM" },

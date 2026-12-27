@@ -15,6 +15,7 @@ import Icon, { type IconName } from "@/components/Icon";
 import ImageSlot from "@/components/ImageSlot";
 import FaqAccordion from "@/components/FaqAccordion";
 import ConsultationForm from "@/components/ConsultationForm";
+import GoogleRating from "@/components/GoogleRating";
 import styles from "./home.module.css";
 
 /* Hero trust strip — factual only */
@@ -395,6 +396,9 @@ export default function HomePage() {
                 <p>{p.text}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-3">
+            <GoogleRating />
           </div>
         </div>
       </section>

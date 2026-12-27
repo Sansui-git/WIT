@@ -51,6 +51,9 @@ export function localBusinessSchema() {
       "Home Accessibility Tax Credit",
     ],
     slogan: siteConfig.tagline,
+    // Ties this site to our Google Business Profile. No rating is given here:
+    // Google does not accept a business marking up its own reviews.
+    sameAs: [siteConfig.google.profileUrl],
   };
 }
 
