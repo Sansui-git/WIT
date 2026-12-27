@@ -1,4 +1,5 @@
 import { siteConfig, serviceAreas, faqs, pricing } from "./site";
+import type { Town } from "./towns";
 
 /**
  * Builders for schema.org JSON-LD structured data.
@@ -90,5 +91,42 @@ export function websiteSchema() {
     name: siteConfig.companyName,
     url: siteConfig.url,
     publisher: { "@id": `${siteConfig.url}/#business` },
+  };
+}
+
+/** The service we offer in one town, tied back to the main business record. */
+export function townServiceSchema(town: Town) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Walk-in bathtub and walk-in shower installation in ${town.name}`,
+    serviceType: "Walk-in bathtub and walk-in shower installation",
+    description: town.metaDescription,
+    url: `${siteConfig.url}/service-areas/${town.slug}`,
+    provider: { "@id": `${siteConfig.url}/#business` },
+    areaServed: {
+      "@type": "City",
+      name: town.name,
+      containedInPlace: {
+        "@type": "AdministrativeArea",
+        name: siteConfig.region,
+      },
+    },
+  };
+}
+
+/** A town page's own questions and answers. */
+export function townFaqSchema(town: Town) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: town.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.answer,
+      },
+    })),
   };
 }

@@ -66,3 +66,31 @@
     gap: 1rem;
   }
 }
+
+.area a {
+  color: var(--navy);
+}
+
+/* ---- Town cards ---------------------------------------------------------- */
+.townCard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.townCard:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.townCard p {
+  flex: 1;
+}
+.townMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}

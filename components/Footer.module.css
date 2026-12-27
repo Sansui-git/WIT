@@ -105,6 +105,14 @@
   color: var(--on-dark-soft);
   font-size: 0.98rem;
 }
+.areas a {
+  color: var(--on-dark-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.areas a:hover {
+  color: #fff;
+}
 .areasLink {
   display: inline-block;
   margin-top: 1rem;

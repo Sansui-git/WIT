@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig, primaryNav, secondaryPages } from "@/lib/site";
+import { towns } from "@/lib/towns";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
@@ -7,12 +8,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...primaryNav.map((n) => n.href),
     ...secondaryPages.map((n) => n.href),
+    ...towns.map((t) => `/service-areas/${t.slug}`),
     "/request-a-consultation",
     "/privacy-policy",
   ];
 
   // Date of the last real content update. Bump it when pages change.
-  const lastModified = new Date("2026-10-26");
+  const lastModified = new Date("2026-12-27");
 
   return paths.map((path) => ({
     url: `${base}${path === "/" ? "" : path}`,

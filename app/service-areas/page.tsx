@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 import { siteConfig, serviceAreas, phoneLink, phoneDisplay } from "@/lib/site";
+import { towns, townHref } from "@/lib/towns";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
@@ -31,6 +33,32 @@ export default function ServiceAreasPage() {
         breadcrumbs={crumbs}
       />
 
+      <section className="section section--cream">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Your community</span>
+            <h2>Find your town</h2>
+            <div className="rule" />
+          </div>
+          <div className="grid grid--3">
+            {towns.map((t) => (
+              <Link
+                key={t.slug}
+                href={`/service-areas/${t.slug}`}
+                className={`card ${styles.townCard}`}
+              >
+                <h3>{t.name}</h3>
+                <p>{t.intro}</p>
+                <span className={styles.townMore}>
+                  Walk-in tubs and showers in {t.name}
+                  <Icon name="arrow-right" width={18} height={18} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section--sand">
         <div className="container">
           <div className="section-head">
@@ -39,12 +67,15 @@ export default function ServiceAreasPage() {
             <div className="rule" />
           </div>
           <ul className={styles.areaGrid} aria-label="Service area communities">
-            {serviceAreas.map((area) => (
-              <li key={area} className={styles.area}>
-                <Icon name="location" width={20} height={20} aria-hidden="true" />
-                {area}
-              </li>
-            ))}
+            {serviceAreas.map((area) => {
+              const href = townHref(area);
+              return (
+                <li key={area} className={styles.area}>
+                  <Icon name="location" width={20} height={20} aria-hidden="true" />
+                  {href ? <Link href={href}>{area}</Link> : area}
+                </li>
+              );
+            })}
           </ul>
 
           <div className={styles.note}>

@@ -10,6 +10,7 @@ import {
   phoneLink,
   phoneDisplay,
 } from "@/lib/site";
+import { townHref } from "@/lib/towns";
 import Icon, { type IconName } from "@/components/Icon";
 import ImageSlot from "@/components/ImageSlot";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -469,12 +470,15 @@ export default function HomePage() {
               </div>
             </div>
             <ul className={styles.areaChips} aria-label="Communities we serve">
-              {serviceAreas.slice(0, 12).map((area) => (
-                <li key={area}>
-                  <Icon name="location" width={18} height={18} aria-hidden="true" />
-                  {area}
-                </li>
-              ))}
+              {serviceAreas.slice(0, 12).map((area) => {
+                const href = townHref(area);
+                return (
+                  <li key={area}>
+                    <Icon name="location" width={18} height={18} aria-hidden="true" />
+                    {href ? <Link href={href}>{area}</Link> : area}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
