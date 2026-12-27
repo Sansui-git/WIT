@@ -11,9 +11,9 @@ import { breadcrumbSchema } from "@/lib/structuredData";
 import styles from "./areas.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Service Areas",
+  title: "Service Areas: Edmonton & Area",
   description:
-    "We install walk-in bathtubs and walk-in showers in Edmonton and surrounding communities including St. Albert, Sherwood Park, Spruce Grove, Leduc, Beaumont, Fort Saskatchewan, and more.",
+    "Walk-in tubs and walk-in showers installed in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, Camrose, and the communities around them.",
   path: "/service-areas",
 });
 

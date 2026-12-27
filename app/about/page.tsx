@@ -11,7 +11,7 @@ import { breadcrumbSchema } from "@/lib/structuredData";
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
-    "Edmonton Walk-In Bath Experts, operated by Senior Safety Solutions Inc., supplies and installs walk-in bathtubs and walk-in showers for seniors and people with mobility challenges across the Edmonton area.",
+    "A local Alberta company, operated by Senior Safety Solutions Inc., that supplies and installs walk-in bathtubs and walk-in showers across the Edmonton area.",
   path: "/about",
 });
 

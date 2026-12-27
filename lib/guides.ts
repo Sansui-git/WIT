@@ -1,0 +1,61 @@
+/**
+ * =============================================================================
+ *  GUIDES — plain-language articles at /guides/<slug>
+ * =============================================================================
+ *  This list drives the Guides page, the sitemap and the links between
+ *  guides. The wording of each guide lives in its own file under app/guides.
+ *
+ *  Same rule as the rest of the site: only say what is true. No invented
+ *  numbers, studies or price ranges. When prices or programs change, update
+ *  lib/site.ts (the guides read their numbers from there) and the "updated"
+ *  date below.
+ * =============================================================================
+ */
+
+export interface Guide {
+  slug: string;
+  /** Page title and main heading. */
+  title: string;
+  /** Short text for Google's result snippet and the Guides page card. */
+  description: string;
+  /** Last real update, as YYYY-MM-DD. */
+  updated: string;
+}
+
+export const guides: Guide[] = [
+  {
+    slug: "walk-in-tub-cost-edmonton",
+    title: "How Much Does a Walk-In Tub Cost in Edmonton?",
+    description:
+      "What a walk-in tub costs installed in the Edmonton area, what changes the price, and the Alberta and federal programs that can bring it down.",
+    updated: "2026-12-27",
+  },
+  {
+    slug: "is-a-walk-in-tub-worth-it",
+    title: "Is a Walk-In Tub Worth It? Honest Pros and Cons",
+    description:
+      "The real advantages and drawbacks of a walk-in tub, who it suits, who is better off with a walk-in shower, and the questions to ask before you buy.",
+    updated: "2026-12-27",
+  },
+  {
+    slug: "bathroom-safety-checklist",
+    title: "Bathroom Safety Checklist for Seniors",
+    description:
+      "A room-by-room checklist for making a parent's bathroom safer: quick fixes you can do this week, and the bigger changes worth planning for.",
+    updated: "2026-12-27",
+  },
+];
+
+export function getGuide(slug: string): Guide {
+  const guide = guides.find((g) => g.slug === slug);
+  if (!guide) throw new Error(`Unknown guide: ${slug}`);
+  return guide;
+}
+
+/** e.g. "December 2026" */
+export function guideUpdatedLabel(guide: Guide): string {
+  return new Date(`${guide.updated}T12:00:00`).toLocaleDateString("en-CA", {
+    year: "numeric",
+    month: "long",
+  });
+}

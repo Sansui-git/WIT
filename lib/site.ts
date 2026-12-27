@@ -48,6 +48,8 @@ export const siteConfig = {
     reviewCount: 33,
     checked: "December 2026",
   },
+  // Our Facebook page (company name).
+  facebookUrl: "https://www.facebook.com/SeniorSafetySolutionsInc",
 
   // Business hours (used in structured data). Adjust to your real hours.
   hours: [
@@ -144,6 +146,7 @@ export const primaryNav: NavItem[] = [
 /** Pages linked from the footer and sitemap but not the header. */
 export const secondaryPages: NavItem[] = [
   { label: "Tub or Shower? Guide", href: "/tub-or-shower" },
+  { label: "Guides", href: "/guides" },
 ];
 
 export const footerNav: NavItem[] = [

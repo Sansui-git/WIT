@@ -10,9 +10,9 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Walk-In Bathtubs",
+  title: "Walk-In Bathtubs in Edmonton",
   description:
-    "Explore walk-in bathtub options for seniors and people with mobility challenges in Edmonton — soaker tubs, hydrotherapy tubs, wide-door models, and replacement-fit designs.",
+    "Walk-in bathtubs for seniors in Edmonton, supplied and installed: soaker tubs, hydrotherapy tubs, wide-door models, and replacement-fit designs.",
   path: "/walk-in-bathtubs",
 });
 

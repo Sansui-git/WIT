@@ -9,9 +9,9 @@ import { breadcrumbSchema } from "@/lib/structuredData";
 import styles from "./request.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Request a Consultation",
+  title: "Request a Free In-Home Consultation",
   description:
-    "Request a free, no-obligation in-home consultation for a walk-in bathtub or walk-in shower in Edmonton and surrounding communities. Call 780-499-2779 or fill out our simple form.",
+    "Request a free, no-obligation in-home consultation for a walk-in tub or walk-in shower in the Edmonton area. Call 780-499-2779 or use our simple form.",
   path: "/request-a-consultation",
 });
 

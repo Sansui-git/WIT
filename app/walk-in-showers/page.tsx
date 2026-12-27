@@ -21,7 +21,7 @@ import styles from "./showers.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "Walk-In Showers & Tub-to-Shower Conversions",
   description:
-    "Walk-in showers for seniors in Edmonton — tub-to-shower conversions, low-threshold and curbless roll-in showers, with seats, grab bars, and slip-resistant floors. Alberta funding may help.",
+    "Walk-in showers for Edmonton seniors: tub-to-shower conversions and low-threshold or curbless showers with seats, grab bars, and slip-resistant floors.",
   path: "/walk-in-showers",
 });
 

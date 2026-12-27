@@ -12,7 +12,7 @@ import styles from "./compare.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "Walk-In Tub or Walk-In Shower? How to Choose",
   description:
-    "Walk-in tub or walk-in shower? A plain-language comparison for Edmonton seniors and families — getting in, bathing, walkers and wheelchairs, caregiver help, and space.",
+    "Walk-in tub or walk-in shower? A plain comparison for Edmonton seniors and families: getting in, bathing, walkers, wheelchairs, and caregiver help.",
   path: "/tub-or-shower",
 });
 

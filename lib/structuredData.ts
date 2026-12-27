@@ -1,5 +1,6 @@
 import { siteConfig, serviceAreas, faqs, pricing } from "./site";
 import type { Town } from "./towns";
+import type { Guide } from "./guides";
 
 /**
  * Builders for schema.org JSON-LD structured data.
@@ -53,7 +54,7 @@ export function localBusinessSchema() {
     slogan: siteConfig.tagline,
     // Ties this site to our Google Business Profile. No rating is given here:
     // Google does not accept a business marking up its own reviews.
-    sameAs: [siteConfig.google.profileUrl],
+    sameAs: [siteConfig.google.profileUrl, siteConfig.facebookUrl],
   };
 }
 
@@ -131,5 +132,22 @@ export function townFaqSchema(town: Town) {
         text: f.answer,
       },
     })),
+  };
+}
+
+/** A guide, as an article published by the business. */
+export function guideArticleSchema(guide: Guide) {
+  const url = `${siteConfig.url}/guides/${guide.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.description,
+    url,
+    mainEntityOfPage: url,
+    dateModified: guide.updated,
+    image: `${siteConfig.url}/og-image.jpg`,
+    author: { "@id": `${siteConfig.url}/#business` },
+    publisher: { "@id": `${siteConfig.url}/#business` },
   };
 }
