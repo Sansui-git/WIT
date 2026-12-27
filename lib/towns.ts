@@ -17,6 +17,8 @@
  * =============================================================================
  */
 
+import { taxCreditMax } from "./site";
+
 export interface Town {
   /** URL part, e.g. "sherwood-park" gives /service-areas/sherwood-park */
   slug: string;
@@ -197,7 +199,7 @@ export const towns: Town[] = [
       {
         question: "Does the Home Accessibility Tax Credit apply in St. Albert?",
         answer:
-          "Yes. It is a federal tax credit, so it applies anywhere in Canada. People 65 or older, or eligible for the disability tax credit, can claim up to $20,000 of eligible renovation costs a year, worth up to $3,000 back on their taxes. A walk-in tub or shower that reduces the risk of a fall is the kind of work it is meant for.",
+          `Yes. It is a federal tax credit, so it applies anywhere in Canada. People 65 or older, or eligible for the disability tax credit, can claim up to $20,000 of eligible renovation costs a year, which can lower their federal tax by up to ${taxCreditMax}. A walk-in tub or shower that reduces the risk of a fall is the kind of work it is meant for.`,
       },
     ],
   },

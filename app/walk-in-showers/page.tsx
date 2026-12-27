@@ -6,6 +6,7 @@ import {
   showerFeatures,
   pricing,
   showerPriceLabel,
+  taxCreditMax,
   siteImages,
   phoneLink,
   phoneDisplay,
@@ -213,8 +214,8 @@ export default function WalkInShowersPage() {
                   its listed examples
                 </li>
                 <li>
-                  <strong>Home Accessibility Tax Credit</strong> — up to $3,000
-                  back for renovations that make your home safer
+                  <strong>Home Accessibility Tax Credit</strong> — up to {taxCreditMax}
+                  off your federal tax for renovations that make your home safer
                 </li>
                 <li>
                   <strong>RAMP</strong> — a grant for some lower-income
