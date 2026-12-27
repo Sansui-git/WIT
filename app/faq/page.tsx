@@ -34,7 +34,7 @@ export default function FaqPage() {
 
       <section className="section section--sand">
         <div className="container">
-          <h2 className="visually-hidden">All questions</h2>
+          <h2 className="sr-only">All questions</h2>
           <FaqAccordion items={faqs} defaultOpen={-1} />
 
           <div className="text-center mt-3">
