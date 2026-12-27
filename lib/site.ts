@@ -670,7 +670,7 @@ export const fundingPrograms: {
     points: [
       "Grants of up to $12,000 per year, and up to $24,000 within 10 years",
       "Income limits apply (for example, $36,900 for a single adult)",
-      "Covers permanent changes that help you get into and move around your home — bathroom eligibility is decided case by case",
+      "The guidelines list walk-in and wheel-in showers, grab bars and tub cut-outs (up to $1,000) by name. Walk-in tubs are not on the list, so ask RAMP first",
       "Two contractor quotes are required — we are happy to provide one",
     ],
     url: "https://www.alberta.ca/residential-access-modification-program",

@@ -73,6 +73,30 @@ export const guides: Guide[] = [
     published: "2026-12-27",
     updated: "2026-12-27",
   },
+  {
+    slug: "ramp-grant-bathroom-alberta",
+    title: "Alberta's RAMP Grant for a Safer Bathroom",
+    description:
+      "How Alberta's RAMP grant can help pay for a walk-in shower or grab bars: who qualifies, income limits, what is covered, and what your quotes must show.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+  },
+  {
+    slug: "home-accessibility-tax-credit",
+    title: "The Home Accessibility Tax Credit, Explained",
+    description:
+      "How the federal Home Accessibility Tax Credit works for a walk-in tub or shower: who can claim, what it is worth in 2026, and the receipts to keep.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+  },
+  {
+    slug: "helping-a-parent-bathe-safely",
+    title: "How to Help a Parent Bathe Safely at Home",
+    description:
+      "Practical help for families: signs that bathing has become hard, how to bring it up kindly, small changes to try first, and when to change the bathroom.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+  },
 ];
 
 export function getGuide(slug: string): Guide {
