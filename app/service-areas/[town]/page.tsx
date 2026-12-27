@@ -5,8 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import {
   siteConfig,
   pricing,
-  showerPriceLabel,
-  fundingPrograms,
+  fundingCheckedDate,
   phoneLink,
   phoneDisplay,
 } from "@/lib/site";
@@ -48,6 +47,10 @@ export function generateMetadata({ params }: TownPageProps): Metadata {
 export default function TownPage({ params }: TownPageProps) {
   const town = getTown(params.town);
   if (!town) notFound();
+
+  const showerPriceText = pricing.showerStartingPrice
+    ? `Installed from ${pricing.showerStartingPrice}`
+    : "Price given after a free in-home visit";
 
   const crumbs = [
     { label: "Home", href: "/" },
@@ -107,7 +110,7 @@ export default function TownPage({ params }: TownPageProps) {
         <div className="container">
           <div className="section-head section-head--center">
             <span className="eyebrow">Choose what fits</span>
-            <h2>Two ways to make bathing safer</h2>
+            <h2>Choosing between a tub and a shower</h2>
             <div className="rule" />
           </div>
           <div className="grid grid--3">
@@ -138,7 +141,7 @@ export default function TownPage({ params }: TownPageProps) {
                 shower. Often built where your bathtub is now.
               </p>
               <p className={styles.price}>
-                Installed, {showerPriceLabel}
+                {showerPriceText}
               </p>
               <Link href="/walk-in-showers" className={styles.more}>
                 See walk-in showers
@@ -210,34 +213,20 @@ export default function TownPage({ params }: TownPageProps) {
         </div>
       </section>
 
-      {/* Funding */}
+      {/* Funding: one short band. The full detail lives on /financing. */}
       <section className="section section--cream" aria-labelledby="town-funding">
-        <div className="container">
-          <div className="section-head section-head--center">
-            <span className="eyebrow">Help with the cost</span>
-            <h2 id="town-funding">
-              Funding programs open to {town.name} homeowners
-            </h2>
-            <div className="rule" />
-            <p className="lead">
-              These are provincial and federal programs, so they apply in{" "}
-              {town.name} just as they do anywhere in Alberta. Each has its own
-              rules about who qualifies.
-            </p>
-          </div>
-          <div className="grid grid--3">
-            {fundingPrograms.map((f) => (
-              <div key={f.short} className="card card--accent">
-                <span className="icon-badge" aria-hidden="true">
-                  <Icon name={f.icon} />
-                </span>
-                <h3>{f.short}</h3>
-                <p className={styles.kind}>{f.kind}</p>
-                <p>{f.summary}</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-3">
+        <div className="container container--narrow text-center">
+          <span className="eyebrow">Help with the cost</span>
+          <h2 id="town-funding">Funding open to {town.name} homeowners</h2>
+          <div className="rule" style={{ marginInline: "auto" }} />
+          <p className="lead mt-1">
+            Alberta&apos;s SHARP loan, the federal Home Accessibility Tax
+            Credit, and the RAMP grant are provincial and federal programs, so
+            they apply in {town.name} as they do anywhere in Alberta. Each has
+            its own rules about who qualifies. We last checked them in{" "}
+            {fundingCheckedDate}.
+          </p>
+          <div className="btn-row mt-2" style={{ justifyContent: "center" }}>
             <Link href="/financing" className="btn btn--navy">
               See financing and funding details
             </Link>

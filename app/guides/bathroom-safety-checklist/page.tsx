@@ -16,7 +16,7 @@ export default function SafetyChecklistPage() {
   return (
     <GuideLayout
       guide={guide}
-      intro="The bathroom is small, hard, and wet, which makes it the room where a fall is most likely to hurt. Walk through this list in your own bathroom or a parent's. Most of the first half can be done this week."
+      intro="The bathroom is small, hard, and wet, which makes a fall there more likely to hurt. Walk through this list in your own bathroom or a parent's. Most of the first half can be done this week."
     >
       <h2>Signs it is time to act</h2>
       <ul>
@@ -50,7 +50,8 @@ export default function SafetyChecklistPage() {
         <li>
           Check how hot the tap water gets. Many safety organizations
           recommend that hot tap water be no hotter than 49&deg;C, because
-          hotter water can scald in seconds
+          hotter water can scald in seconds. A plumber can fit a mixing
+          valve at the tank or the tap. Do not simply turn the tank down
         </li>
         <li>Always test the water with a hand before getting in</li>
       </ul>

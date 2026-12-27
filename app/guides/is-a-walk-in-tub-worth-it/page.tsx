@@ -33,7 +33,7 @@ export default function WorthItGuidePage() {
         <li>
           <strong>It gives you back a real bath.</strong> Warm water up to
           your shoulders can ease sore joints and stiff muscles. For people
-          who love a bath and have had to give it up, this is the reason.
+          who love a bath and have had to give it up, this is the reason to buy one.
         </li>
         <li>
           <strong>Safety is built in.</strong> Grab bars, a slip-resistant
@@ -51,7 +51,7 @@ export default function WorthItGuidePage() {
           <strong>You wait inside while it fills and drains.</strong> The door
           has to be closed before the water goes in, and the water has to be
           gone before it opens. Fast-fill and fast-drain designs shorten the
-          wait, and a heated seat keeps you warm, but the wait is real.
+          wait, and an optional heated seat keeps you warm, but the wait is real.
         </li>
         <li>
           <strong>It uses more hot water.</strong> A walk-in tub is deeper

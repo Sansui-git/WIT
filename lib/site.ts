@@ -604,11 +604,11 @@ export const financingPoints: { title: string; text: string; icon: IconName }[] 
 
 // ---------------------------------------------------------------------------
 //  FUNDING PROGRAMS
-//  Checked against the official pages in October 2026. Programs change, so
+//  Checked against the official pages in December 2026. Programs change, so
 //  review these each spring and fall (SHARP's rate is reviewed every April
 //  and October) and always point people to the official page.
 // ---------------------------------------------------------------------------
-export const fundingCheckedDate = "October 2026";
+export const fundingCheckedDate = "December 2026";
 
 export const fundingPrograms: {
   name: string;
@@ -630,7 +630,7 @@ export const fundingPrograms: {
       "Loans of up to $40,000",
       "For Albertans 65+ (only one spouse needs to be 65) with household income of $75,000 or less",
       "No monthly payments — repaid when the home is sold or is no longer your main residence",
-      "Low simple interest, set by the province (4.45% as of October 2026, reviewed every April and October)",
+      "Low simple interest, set by the province (4.45% as of December 2026, reviewed every April and October)",
       "You need to keep at least 25% equity in your home",
     ],
     url: "https://www.alberta.ca/seniors-home-adaptation-repair-program",

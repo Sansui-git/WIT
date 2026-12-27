@@ -24,9 +24,9 @@ export default function CostGuidePage() {
   return (
     <GuideLayout
       guide={guide}
-      intro={`The short answer: our complete, professionally installed walk-in tub projects start from ${pricing.startingPrice}. Here is what that covers, what moves the price, and how to bring it down.`}
+      intro={`The short answer: our complete, professionally installed walk-in tub projects start from ${pricing.startingPrice}. Here is what that covers, what moves the price, and the programs that can help you pay for it.`}
     >
-      <h2>The short answer</h2>
+      <h2>What the price covers</h2>
       <p>
         Our walk-in tub projects start from{" "}
         <strong>{pricing.startingPrice}, installed</strong>. That is a complete
@@ -51,8 +51,8 @@ export default function CostGuidePage() {
           adds to the cost of the tub and the work to install it.
         </li>
         <li>
-          <strong>Wide-door and bariatric tubs</strong> are larger and more
-          heavily built.
+          <strong>Wide-door tubs for larger people</strong> are bigger and
+          more heavily built.
         </li>
         <li>
           <strong>Compact tubs</strong> are made to fit where a standard
@@ -84,7 +84,7 @@ export default function CostGuidePage() {
         <li>The route into the bathroom, including the width of the doorway</li>
       </ul>
 
-      <h2>Programs that can bring the cost down</h2>
+      <h2>Programs that can help you pay for it</h2>
       <p>
         These are government programs, not ours, and each has its own rules.
         We last checked them against the official pages in {fundingCheckedDate}.

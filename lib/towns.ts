@@ -92,11 +92,6 @@ export const towns: Town[] = [
         answer:
           "Often, yes. Condo buildings usually have rules about renovation hours, elevator bookings, and shutting off water, and some need approval from the condo board. We help you find out what your building requires and plan the work around it.",
       },
-      {
-        question: "Is there funding for Edmonton seniors who need a safer bathroom?",
-        answer:
-          "There can be. Alberta's Seniors Home Adaptation and Repair Program (SHARP) offers eligible seniors a low-interest home-equity loan with no monthly payments, and the federal Home Accessibility Tax Credit can return up to $3,000 at tax time. Our Financing & Funding page explains each program, and we can help you see which may apply to you.",
-      },
     ],
   },
 
@@ -114,9 +109,9 @@ export const towns: Town[] = [
     ],
     homesHeading: "Homes in Sherwood Park and the county",
     homes: [
-      "The older parts of Sherwood Park were built in the 1960s and 1970s, with bungalows, bi-levels, and split-levels that usually have a standard bathtub in the main bathroom. Those tubs can normally be replaced with a walk-in tub or a walk-in shower in the same space.",
+      "The older parts of Sherwood Park were built from the late 1950s through the 1970s, with bungalows, bi-levels, and split-levels that usually have a standard bathtub in the main bathroom. Those tubs can normally be replaced with a walk-in tub or a walk-in shower in the same space.",
       "Newer homes often have a larger ensuite with a deep soaker tub that has become hard to climb into, or a separate tub and shower. Either can be changed for something safer, and we will show you the options that suit the room.",
-      "On an acreage, your water may come from a well or a cistern. A walk-in tub uses more hot water than an ordinary bath, so during the visit we look at your hot water tank and your water supply and tell you plainly whether a tub or a shower makes more sense.",
+      "On an acreage, your water may come from a well or a cistern. A walk-in tub usually uses more hot water than an ordinary bath, so during the visit we look at your hot water tank and your water supply and tell you plainly whether a tub or a shower makes more sense.",
     ],
     neighbourhoods: [
       "Sherwood Heights",
@@ -127,7 +122,6 @@ export const towns: Town[] = [
       "Nottingham",
       "Clarkdale Meadows",
       "Summerwood",
-      "Ardrossan",
       "Rural Strathcona County",
     ],
     visit:
@@ -142,17 +136,12 @@ export const towns: Town[] = [
       {
         question: "My home is on a well or cistern. Can I still have a walk-in tub?",
         answer:
-          "Often you can, but it is worth checking first. A walk-in tub uses more hot water than a regular bath, so we look at the size of your hot water tank and your water supply during the free visit. If a tub is not a good fit, a walk-in shower uses much less water and gives you the same safe, low entry.",
+          "Often you can, but it is worth checking first. A walk-in tub usually uses more hot water than a regular bath, so we look at the size of your hot water tank and your water supply during the free visit. If a tub is not a good fit, a walk-in shower usually uses less hot water and gives you the same safe, low entry.",
       },
       {
         question: "Can my large soaker tub be replaced with something safer?",
         answer:
           "Yes. A deep soaker tub is one of the hardest tubs to get in and out of. It can usually be replaced with a walk-in tub, which keeps the warm soak but adds a door and a seat, or with a walk-in shower that has a low or level entry.",
-      },
-      {
-        question: "Are Sherwood Park seniors eligible for Alberta's SHARP loan?",
-        answer:
-          "SHARP is a provincial program, so it is open to eligible seniors anywhere in Alberta, including Sherwood Park and Strathcona County. It offers a low-interest home-equity loan with no monthly payments, and it lists bathroom projects and walk-in tubs among its examples. Our Financing & Funding page has the details.",
       },
     ],
   },
@@ -173,7 +162,6 @@ export const towns: Town[] = [
     homes: [
       "St. Albert grew quickly from the 1960s through the 1980s, and many of its homes are bungalows, bi-levels, and two-storeys from those years. The main bathroom usually has a standard five-foot tub, which can be replaced with a walk-in tub or a walk-in shower without rebuilding the room.",
       "In a two-storey house, the only full bathroom is often upstairs. We look at the stairs and the route to the bathroom as part of the visit. Sometimes the better answer is a safer bathroom on the main floor, and we will say so if that is what we see.",
-      "For adult-living condos and bungalow villas, we help you check the building's renovation rules before any work is planned.",
     ],
     neighbourhoods: [
       "Grandin",
@@ -230,7 +218,7 @@ export const towns: Town[] = [
     homes: [
       "Much of Spruce Grove was built from the 1970s onward, so many homes have a standard bathtub in the main bathroom and a second bathroom or ensuite. A standard tub can usually be replaced with a walk-in tub or a walk-in shower in the same space.",
       "If your home has two bathrooms, it is worth thinking about which one to change. We often suggest the one closest to the bedroom you use, with the fewest steps to reach it at night.",
-      "On an acreage or at the lake, water often comes from a well or a cistern. Because a walk-in tub uses more hot water than a regular bath, we check your hot water tank and water supply during the visit and give you a straight answer about what will work.",
+      "On an acreage or at the lake, water often comes from a well or a cistern. Because a walk-in tub usually uses more hot water than a regular bath, we check your hot water tank and water supply during the visit and give you a straight answer about what will work.",
     ],
     neighbourhoods: [
       "Brookwood",
@@ -239,13 +227,11 @@ export const towns: Town[] = [
       "Linkside",
       "Harvest Ridge",
       "Spruce Ridge",
-      "Stony Plain",
-      "Acheson",
       "Parkland County acreages",
     ],
     visit:
       "We book Spruce Grove, Stony Plain, and Parkland County visits by appointment, usually on a weekday, with Saturdays available on request.",
-    nearby: ["Stony Plain", "Acheson", "Edmonton", "St. Albert"],
+    nearby: ["Stony Plain", "Edmonton", "St. Albert"],
     faqs: [
       {
         question: "Do you serve Stony Plain and Parkland County as well as Spruce Grove?",
@@ -277,16 +263,15 @@ export const towns: Town[] = [
     intro:
       "Walk-in bathtubs and walk-in showers for homes in Leduc and the communities around it, with a free in-home visit and a clear written quote.",
     metaDescription:
-      "Walk-in tubs and walk-in showers installed in Leduc, Beaumont, Nisku, Devon and Calmar. Free in-home visit, written quote, help with Alberta funding.",
+      "Walk-in tubs and walk-in showers installed in Leduc, Beaumont, Devon and Calmar. Free in-home visit, written quote, help with Alberta funding.",
     about: [
-      "Leduc is straight south of Edmonton on Highway 2, beside the airport. We serve the city and its neighbours: Beaumont, Nisku, Devon, Calmar, and the farms and acreages of Leduc County.",
+      "Leduc is straight south of Edmonton on Highway 2, beside the airport. We serve the city and its neighbours: Beaumont, Devon, Calmar, and the farms and acreages of Leduc County.",
       "Whether you are planning ahead or a fall has already given the family a scare, we can come out, look at the bathroom, and explain what would make it safer, in plain language and at your pace.",
     ],
     homesHeading: "Homes in Leduc",
     homes: [
       "Leduc's older neighbourhoods have bungalows and bi-levels with a standard bathtub in the main bathroom. These are usually simple to upgrade: a walk-in tub or a walk-in shower can go where the old tub is now.",
       "The newer areas on the south and west sides have more two-storey homes, where the full bathrooms are upstairs. We look at the stairs and the route to the bathroom during the visit, and we will tell you honestly if a main-floor option would serve you better.",
-      "On farms and acreages in Leduc County, we also check the hot water tank and the water supply, since a walk-in tub uses more hot water than a regular bath.",
     ],
     neighbourhoods: [
       "Corinthia Park",
@@ -297,17 +282,16 @@ export const towns: Town[] = [
       "Windrose",
       "Bridgeport",
       "Southfork",
-      "Nisku",
       "Leduc County",
     ],
     visit:
       "We book Leduc-area visits by appointment, usually on a weekday, with Saturdays available on request.",
-    nearby: ["Beaumont", "Nisku", "Devon", "Calmar", "Edmonton"],
+    nearby: ["Beaumont", "Devon", "Calmar", "Edmonton"],
     faqs: [
       {
         question: "Do you serve Beaumont, Devon, and Calmar too?",
         answer:
-          "Yes. Along with Leduc we visit homes in Beaumont, Nisku, Devon, Calmar, and rural Leduc County. If you are nearby and not sure, call us and we will confirm.",
+          "Yes. Along with Leduc we visit homes in Beaumont, Devon, Calmar, and rural Leduc County. If you are nearby and not sure, call us and we will confirm.",
       },
       {
         question: "My parent lives in Leduc and I live elsewhere. Can you keep me informed?",
@@ -336,7 +320,7 @@ export const towns: Town[] = [
     metaDescription:
       "Walk-in tubs and walk-in showers for Camrose homes. Free in-home visit by appointment, clear written quote, and help with Alberta seniors funding.",
     about: [
-      "Camrose is about an hour southeast of Edmonton, and it has long been a place where people choose to retire. Many homeowners here want the same thing: to keep living comfortably in their own home, without worrying about a fall in the bathroom.",
+      "Camrose is about an hour southeast of Edmonton, and it is home to many retirees. Many homeowners here want the same thing: to keep living comfortably in their own home, without worrying about a fall in the bathroom.",
       "We make the drive for a free in-home visit, so you do not need to travel or send photos. We look at your bathroom in person, measure, and leave you with a written quote.",
     ],
     homesHeading: "Homes in Camrose",
@@ -356,17 +340,12 @@ export const towns: Town[] = [
     ],
     visit:
       "Camrose is a longer drive for us, so visits there are booked by appointment. Call us and we will find a day that suits you.",
-    nearby: ["Leduc", "Beaumont", "Edmonton"],
+    nearby: ["Edmonton"],
     faqs: [
       {
         question: "Do you really come all the way to Camrose?",
         answer:
           "Yes. Camrose is part of our service area. Because it is about an hour from Edmonton, we book Camrose visits by appointment. Call us and we will find a day that suits you.",
-      },
-      {
-        question: "Is the in-home visit still free in Camrose?",
-        answer:
-          "Yes. The consultation is free and there is no obligation. We look at your bathroom, measure, answer your questions, and give you a written quote.",
       },
       {
         question: "Who do I call if I need help after the installation?",

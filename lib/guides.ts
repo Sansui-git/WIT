@@ -18,6 +18,8 @@ export interface Guide {
   title: string;
   /** Short text for Google's result snippet and the Guides page card. */
   description: string;
+  /** First published, as YYYY-MM-DD. */
+  published: string;
   /** Last real update, as YYYY-MM-DD. */
   updated: string;
 }
@@ -27,7 +29,8 @@ export const guides: Guide[] = [
     slug: "walk-in-tub-cost-edmonton",
     title: "How Much Does a Walk-In Tub Cost in Edmonton?",
     description:
-      "What a walk-in tub costs installed in the Edmonton area, what changes the price, and the Alberta and federal programs that can bring it down.",
+      "What a walk-in tub costs installed in the Edmonton area, what changes the price, and the Alberta and federal programs that can help you pay for it.",
+    published: "2026-12-27",
     updated: "2026-12-27",
   },
   {
@@ -35,6 +38,7 @@ export const guides: Guide[] = [
     title: "Is a Walk-In Tub Worth It? Honest Pros and Cons",
     description:
       "The real advantages and drawbacks of a walk-in tub, who it suits, who is better off with a walk-in shower, and the questions to ask before you buy.",
+    published: "2026-12-27",
     updated: "2026-12-27",
   },
   {
@@ -42,6 +46,7 @@ export const guides: Guide[] = [
     title: "Bathroom Safety Checklist for Seniors",
     description:
       "A room-by-room checklist for making a parent's bathroom safer: quick fixes you can do this week, and the bigger changes worth planning for.",
+    published: "2026-12-27",
     updated: "2026-12-27",
   },
 ];

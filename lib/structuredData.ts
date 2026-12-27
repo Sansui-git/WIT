@@ -109,7 +109,7 @@ export function townServiceSchema(town: Town) {
     url: `${siteConfig.url}/service-areas/${town.slug}`,
     provider: { "@id": `${siteConfig.url}/#business` },
     areaServed: {
-      "@type": "City",
+      "@type": "Place",
       name: town.name,
       containedInPlace: {
         "@type": "AdministrativeArea",
@@ -145,9 +145,14 @@ export function guideArticleSchema(guide: Guide) {
     description: guide.description,
     url,
     mainEntityOfPage: url,
+    datePublished: guide.published,
     dateModified: guide.updated,
     image: `${siteConfig.url}/og-image.jpg`,
-    author: { "@id": `${siteConfig.url}/#business` },
+    author: {
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#business`,
+      name: siteConfig.companyName,
+    },
     publisher: { "@id": `${siteConfig.url}/#business` },
   };
 }
