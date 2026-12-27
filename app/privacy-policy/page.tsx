@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       <section className="section section--sand">
         <div className="container container--narrow">
           <div className={`prose ${styles.policy}`}>
-            <p className={styles.updated}>Last updated: October 2026</p>
+            <p className={styles.updated}>Last updated: January 2027</p>
 
             <p>
               {siteConfig.companyName} is operated by {siteConfig.legalName}{" "}
@@ -42,10 +42,24 @@ export default function PrivacyPage() {
 
             <h2>Information we collect</h2>
             <p>
-              We only collect the information you choose to give us. When you
-              request a consultation or contact us, this may include your name,
-              phone number, email address, community or location, and any details
-              you provide about your bathroom or your needs.
+              Most of what we collect is information you choose to give us. When
+              you request a consultation or contact us, this may include your
+              name, phone number, email address, postal code, what you are
+              interested in, who it is for, the best time to reach you, and any
+              details you provide about your bathroom or your needs.
+            </p>
+            <p>
+              If you reach our website by clicking one of our advertisements or a
+              campaign link, the website also notes which advertisement or
+              campaign brought you here. This is a reference code and a few
+              campaign labels that the advertising service adds to the page
+              address. The website keeps this note in your browser for that visit
+              only, and it is removed when you close the tab.
+            </p>
+            <p>
+              When you send our form, we receive that note with your request,
+              along with the address of the page the form was on and the type of
+              browser and device you used.
             </p>
             <p>
               Our website does not require you to create an account, and we do not
@@ -57,9 +71,24 @@ export default function PrivacyPage() {
             <ul>
               <li>Respond to your enquiry and arrange a consultation;</li>
               <li>Prepare a quote and discuss walk-in bathtub options with you;</li>
-              <li>Provide the products and installation services you request; and</li>
-              <li>Follow up about your request or our services.</li>
+              <li>Provide the products and installation services you request;</li>
+              <li>Follow up about your request or our services;</li>
+              <li>Keep a record of your request and of our contact with you; and</li>
+              <li>
+                Understand which of our advertisements and web pages lead people
+                to contact us.
+              </li>
             </ul>
+            <p>
+              If you tick the box on our form, we may contact you by phone, text
+              message and email about your request. You can ask us to stop at any
+              time, and we will.
+            </p>
+            <p>
+              Some of our calls are made or answered by an automated phone
+              assistant. Calls may be recorded and written out as text so that we
+              can follow up on your request accurately.
+            </p>
             <p>
               We do not sell your personal information, and we do not use it to
               send unrelated marketing without your consent.
@@ -75,9 +104,21 @@ export default function PrivacyPage() {
             </p>
             <p>
               When you send a request through our website form, it is delivered
-              to us by a secure email service provider, which may store or
-              process it on servers outside Canada. Those providers may only use
-              your information to deliver our messages.
+              to us by email and saved in our customer records system. The
+              companies that provide our email delivery, website hosting and
+              database store and process this information for us on servers
+              outside Canada, mainly in the United States. They may use it only
+              to provide those services to us.
+            </p>
+            <p>
+              To measure our advertising, we may tell Meta (Facebook) that a
+              request was received. For this we send Meta your email address and
+              phone number in a scrambled form, the advertisement reference if
+              you came from one of our Facebook advertisements, the address of
+              the page, the type of browser and device you used, and the time of
+              your request. We do not send your name, your message or your postal
+              code. We do not do this for anyone who has asked us not to contact
+              them.
             </p>
 
             <h2>Keeping your information</h2>
@@ -88,12 +129,18 @@ export default function PrivacyPage() {
               from loss, misuse, and unauthorized access.
             </p>
 
-            <h2>Cookies and website analytics</h2>
+            <h2>Cookies, advertising and website analytics</h2>
             <p>
-              This website is designed to be simple and privacy-respecting. If we
-              add website analytics or cookies in the future to understand how the
-              site is used, we will update this policy to describe what is
-              collected and how you can manage your preferences.
+              This website does not set cookies and does not use website
+              analytics tools. It does one thing to help us understand our
+              advertising: if you arrive by clicking one of our advertisements or
+              a campaign link, the website remembers which one, in your browser,
+              for that visit only. See &ldquo;Information we collect&rdquo; above.
+            </p>
+            <p>
+              If we add cookies or analytics tools in the future, we will update
+              this policy to describe what is collected and how you can manage
+              your preferences.
             </p>
 
             <h2>Your choices</h2>

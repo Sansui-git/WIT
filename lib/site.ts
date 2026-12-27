@@ -656,7 +656,7 @@ export const fundingPrograms: {
  * The text beside the consent box on the consultation form. It is also stored with each lead as what the person agreed
  * to.
  */
-export const consultationConsentWording = "I agree to be contacted about my consultation request.";
+export const consultationConsentWording = `I agree that ${siteConfig.companyName} may contact me by phone, text message and email about my consultation request. I can ask them to stop at any time.`;
 
 // ---------------------------------------------------------------------------
 //  FREQUENTLY ASKED QUESTIONS

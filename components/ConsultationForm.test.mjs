@@ -118,5 +118,28 @@ test("the text beside the box is the wording the CRM is given", () => {
   };
   walk(render());
   assert.deepEqual(texts, [consultationConsentWording]);
-  assert.equal(consultationConsentWording, "I agree to be contacted about my consultation request.");
+  assert.equal(
+    consultationConsentWording,
+    "I agree that Edmonton Walk-In Bath Experts may contact me by phone, text message and email about my consultation request. I can ask them to stop at any time."
+  );
+});
+
+test("the note under the form says what the details are used for, and links to the policy", () => {
+  const text = (node) =>
+    Array.isArray(node) ? node.map(text).join("") : typeof node === "string" ? node : node?.props ? text(node.props.children) : "";
+  const linksToPolicy = (node) =>
+    Array.isArray(node)
+      ? node.some(linksToPolicy)
+      : node?.props?.href === "/privacy-policy" || (node?.props ? linksToPolicy(node.props.children) : false);
+  const notes = [];
+  const walk = (node) => {
+    if (Array.isArray(node)) node.forEach(walk);
+    else if (node?.type === "p" && linksToPolicy(node.props.children)) notes.push(text(node));
+    else if (node?.props) walk(node.props.children);
+  };
+  walk(render());
+  assert.equal(notes.length, 1);
+  assert.match(notes[0], /We use your details to respond to your request and to follow up on it\. Read our Privacy Policy\.$/);
+  // The site keeps each request in the CRM and notes the ad it came from, so "only to respond" would not be true.
+  assert.doesNotMatch(notes[0], /only use your details/);
 });

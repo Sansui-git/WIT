@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { newSubmissionId, visitValues } from "@/lib/leadOrigin";
 import { consultationConsentWording, phoneLink, phoneDisplay } from "@/lib/site";
 import Icon from "./Icon";
@@ -304,7 +305,9 @@ export default function ConsultationForm() {
           aria-describedby={errors.consent ? "err-consent" : undefined}
         />
         <label htmlFor="field-consent">
-          {consultationConsentWording}{" "}
+          {consultationConsentWording}
+          {/* A space that does not break, so that the star is never alone on a line. */}
+          {"\u00A0"}
           <span className={styles.req}>*</span>
         </label>
       </div>
@@ -324,8 +327,9 @@ export default function ConsultationForm() {
 
       <p className={styles.privacyNote}>
         Prefer to talk? Call us at <a href={phoneLink}>{phoneDisplay}</a>. We
-        respect your privacy and will only use your details to respond to your
-        request.
+        respect your privacy. We use your details to respond to your request
+        and to follow up on it. Read our{" "}
+        <Link href="/privacy-policy">Privacy Policy</Link>.
       </p>
     </form>
   );

@@ -11,7 +11,8 @@ const root = pathToFileURL(`${process.cwd()}/`);
 
 registerHooks({
   resolve(specifier, context, next) {
-    if (specifier === "next/server") return next("next/server.js", context);
+    // Next's own entry files need their ending here, as Node asks for it and Next's bundler does not.
+    if (specifier === "next/server" || specifier === "next/link") return next(`${specifier}.js`, context);
     const local = specifier.startsWith("@/")
       ? new URL(specifier.slice(2), root)
       : /^\.\.?\//.test(specifier) && !context.parentURL?.includes("/node_modules/")
