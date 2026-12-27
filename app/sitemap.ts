@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig, primaryNav, secondaryPages } from "@/lib/site";
 import { towns } from "@/lib/towns";
 import { guides } from "@/lib/guides";
+import { projects } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...secondaryPages.map((n) => n.href),
     ...towns.map((t) => `/service-areas/${t.slug}`),
     ...guides.map((g) => `/guides/${g.slug}`),
+    ...projects.map((p) => `/our-work/${p.slug}`),
     "/request-a-consultation",
     "/privacy-policy",
   ];

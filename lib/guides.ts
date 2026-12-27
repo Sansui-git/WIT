@@ -49,6 +49,30 @@ export const guides: Guide[] = [
     published: "2026-12-27",
     updated: "2026-12-27",
   },
+  {
+    slug: "sharp-loan-walk-in-tub-alberta",
+    title: "How to Use Alberta's SHARP Loan for a Walk-In Tub",
+    description:
+      "Who qualifies for Alberta's SHARP loan, what it covers, and how to apply for it step by step to pay for a walk-in tub or a safer bathroom.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+  },
+  {
+    slug: "tub-to-shower-conversion",
+    title: "Tub-to-Shower Conversion: What to Expect",
+    description:
+      "What happens when a bathtub is replaced with a walk-in shower: the steps, the choices to make, what affects the price, and when to keep the tub.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+  },
+  {
+    slug: "will-a-walk-in-tub-fit",
+    title: "Will a Walk-In Tub Fit in My Bathroom?",
+    description:
+      "How to check whether a walk-in tub will fit: what to measure, the doorway and stairs, your hot water tank, and what to do if space is tight.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+  },
 ];
 
 export function getGuide(slug: string): Guide {

@@ -1,6 +1,7 @@
 import { siteConfig, serviceAreas, faqs, pricing } from "./site";
 import type { Town } from "./towns";
 import type { Guide } from "./guides";
+import type { Project } from "./projects";
 
 /**
  * Builders for schema.org JSON-LD structured data.
@@ -148,6 +149,32 @@ export function guideArticleSchema(guide: Guide) {
     datePublished: guide.published,
     dateModified: guide.updated,
     image: `${siteConfig.url}/og-image.jpg`,
+    author: {
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#business`,
+      name: siteConfig.companyName,
+    },
+    publisher: { "@id": `${siteConfig.url}/#business` },
+  };
+}
+
+/** A finished job, as an article with its photos. */
+export function projectSchema(project: Project) {
+  const url = `${siteConfig.url}/our-work/${project.slug}`;
+  const images = [project.after, project.before, ...(project.morePhotos ?? []).map((p) => p.src)]
+    .filter((src): src is string => Boolean(src))
+    .map((src) => `${siteConfig.url}${src}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: project.title,
+    description: project.summary,
+    url,
+    mainEntityOfPage: url,
+    datePublished: project.date,
+    image: images,
+    about: project.kind,
+    contentLocation: { "@type": "Place", name: `${project.town}, ${siteConfig.region}` },
     author: {
       "@type": "Organization",
       "@id": `${siteConfig.url}/#business`,

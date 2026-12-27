@@ -404,7 +404,8 @@ main { flex: 1 0 auto; }
 .prose > * + * { margin-top: 1.1rem; }
 .prose h2 { margin-top: 2.5rem; }
 .prose h3 { margin-top: 1.75rem; }
-.prose ul { padding-left: 1.4em; }
+.prose ul,
+.prose ol { padding-left: 1.4em; }
 
 /* Divider */
 .rule {

@@ -9,6 +9,7 @@
  */
 
 import type { IconName } from "@/components/Icon";
+import { hasProjects } from "./projects";
 
 export const siteConfig = {
   // ---- Business identity ---------------------------------------------------
@@ -147,6 +148,8 @@ export const primaryNav: NavItem[] = [
 export const secondaryPages: NavItem[] = [
   { label: "Tub or Shower? Guide", href: "/tub-or-shower" },
   { label: "Guides", href: "/guides" },
+  // Appears by itself once the first real job is added in lib/projects.ts.
+  ...(hasProjects ? [{ label: "Our Work", href: "/our-work" }] : []),
 ];
 
 export const footerNav: NavItem[] = [

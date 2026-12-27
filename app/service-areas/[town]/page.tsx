@@ -10,6 +10,8 @@ import {
   phoneDisplay,
 } from "@/lib/site";
 import { towns, getTown, townHref } from "@/lib/towns";
+import { projectsInTown } from "@/lib/projects";
+import ProjectCard from "@/components/ProjectCard";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -47,6 +49,8 @@ export function generateMetadata({ params }: TownPageProps): Metadata {
 export default function TownPage({ params }: TownPageProps) {
   const town = getTown(params.town);
   if (!town) notFound();
+
+  const localWork = projectsInTown(town.name).slice(0, 3);
 
   const showerPriceText = pricing.showerStartingPrice
     ? `Installed from ${pricing.showerStartingPrice}`
@@ -212,6 +216,29 @@ export default function TownPage({ params }: TownPageProps) {
           </div>
         </div>
       </section>
+
+      {/* Our own jobs in this town. Shows once a job is added in lib/projects.ts. */}
+      {localWork.length > 0 && (
+        <section className="section section--sand" aria-labelledby="town-work">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Our work</span>
+              <h2 id="town-work">Recent installations in {town.name}</h2>
+              <div className="rule" />
+            </div>
+            <div className="grid grid--3">
+              {localWork.map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+            <div className="text-center mt-3">
+              <Link href="/our-work" className="btn btn--outline">
+                See all our work
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Funding: one short band. The full detail lives on /financing. */}
       <section className="section section--cream" aria-labelledby="town-funding">
