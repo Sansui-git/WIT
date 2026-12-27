@@ -5,6 +5,7 @@ import { tubVsShower, tubChoosers, showerChoosers } from "@/lib/site";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
+import RelatedGuides from "@/components/RelatedGuides";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/structuredData";
 import styles from "./compare.module.css";
@@ -154,6 +155,14 @@ export default function TubOrShowerPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        slugs={[
+          "is-a-walk-in-tub-worth-it",
+          "tub-to-shower-conversion",
+          "helping-a-parent-bathe-safely",
+        ]}
+      />
 
       <ConsultationCTA
         heading="Let us help you choose"

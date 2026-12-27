@@ -66,7 +66,7 @@ export default function FinancingPage() {
             <h2 id="programs-heading">Alberta and federal funding for walk-in tubs and showers</h2>
             <div className="rule" />
             <p className="lead">
-              Many Alberta seniors combine these programs. We are glad to help
+              You may be able to use more than one of these. We are glad to help
               you work out which ones may apply and what paperwork you need.
             </p>
           </div>
@@ -91,6 +91,10 @@ export default function FinancingPage() {
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
+                <Link href={`/guides/${prog.guide}`} className={styles.official}>
+                  Our plain guide to {prog.short}
+                  <Icon name="arrow-right" width={18} height={18} />
+                </Link>
                 <a
                   href={prog.url}
                   className={styles.official}

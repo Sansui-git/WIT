@@ -15,6 +15,7 @@ import Icon from "@/components/Icon";
 import ImageSlot from "@/components/ImageSlot";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
+import RelatedGuides from "@/components/RelatedGuides";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/structuredData";
 import styles from "./showers.module.css";
@@ -239,6 +240,14 @@ export default function WalkInShowersPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        slugs={[
+          "tub-to-shower-conversion",
+          "ramp-grant-bathroom-alberta",
+          "bathroom-safety-checklist",
+        ]}
+      />
 
       <ConsultationCTA
         heading="Find out what shower fits your bathroom"

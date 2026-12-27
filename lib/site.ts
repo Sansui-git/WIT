@@ -628,6 +628,8 @@ export const fundingPrograms: {
   summary: string;
   points: string[];
   url: string;
+  /** Our own plain-language guide (slug in lib/guides.ts). */
+  guide: string;
 }[] = [
   {
     name: "Seniors Home Adaptation and Repair Program",
@@ -644,6 +646,7 @@ export const fundingPrograms: {
       "You need to keep at least 25% equity in your home",
     ],
     url: "https://www.alberta.ca/seniors-home-adaptation-repair-program",
+    guide: "sharp-loan-walk-in-tub-alberta",
   },
   {
     name: "Home Accessibility Tax Credit",
@@ -659,6 +662,7 @@ export const fundingPrograms: {
       "Not reduced by grants. Since 2026, the same expense cannot also be claimed as a medical expense, so ask your tax preparer which one is better for you",
     ],
     url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html",
+    guide: "home-accessibility-tax-credit",
   },
   {
     name: "Residential Access Modification Program",
@@ -674,6 +678,7 @@ export const fundingPrograms: {
       "Two contractor quotes are required — we are happy to provide one",
     ],
     url: "https://www.alberta.ca/residential-access-modification-program",
+    guide: "ramp-grant-bathroom-alberta",
   },
 ];
 

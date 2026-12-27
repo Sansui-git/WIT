@@ -23,7 +23,9 @@ export default function GuideLayout({ guide, intro, children }: GuideLayoutProps
     { label: "Guides", href: "/guides" },
     { label: guide.title, href: `/guides/${guide.slug}` },
   ];
-  const others = guides.filter((g) => g.slug !== guide.slug);
+  // The next four in the list, wrapping round, so every guide gets linked to.
+  const at = guides.findIndex((g) => g.slug === guide.slug);
+  const others = [...guides.slice(at + 1), ...guides.slice(0, at)].slice(0, 4);
 
   return (
     <>
@@ -56,6 +58,11 @@ export default function GuideLayout({ guide, intro, children }: GuideLayoutProps
                 </span>
               </Link>
             ))}
+          </div>
+          <div className="text-center mt-3">
+            <Link href="/guides" className="btn btn--outline">
+              See all guides
+            </Link>
           </div>
         </div>
       </section>

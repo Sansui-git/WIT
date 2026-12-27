@@ -6,6 +6,7 @@ import Icon from "@/components/Icon";
 import ImageSlot from "@/components/ImageSlot";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
+import RelatedGuides from "@/components/RelatedGuides";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/structuredData";
 
@@ -163,6 +164,14 @@ export default function WalkInBathtubsPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        slugs={[
+          "walk-in-tub-cost-edmonton",
+          "is-a-walk-in-tub-worth-it",
+          "will-a-walk-in-tub-fit",
+        ]}
+      />
 
       <ConsultationCTA />
     </>
