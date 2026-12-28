@@ -12,6 +12,7 @@ export function localBusinessSchema() {
     "@type": "HomeAndConstructionBusiness",
     "@id": `${siteConfig.url}/#business`,
     name: siteConfig.companyName,
+    alternateName: siteConfig.parentBrand,
     legalName: siteConfig.legalName,
     description: siteConfig.shortDescription,
     url: siteConfig.url,

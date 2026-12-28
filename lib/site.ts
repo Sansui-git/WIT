@@ -14,14 +14,16 @@ export const siteConfig = {
   // ---- Business identity ---------------------------------------------------
   companyName: "Edmonton Walk-In Bath Experts",
   legalName: "Senior Safety Solutions Inc.",
+  // The name customers already know us by (Google profile, reviews, older site).
+  parentBrand: "Senior Safety Solutions",
   tagline: "Safer, more comfortable bathing for Edmonton seniors",
   shortDescription:
     "We supply and professionally install walk-in bathtubs and walk-in showers for seniors and people with mobility challenges across Edmonton and surrounding communities.",
 
   // ---- Contact -------------------------------------------------------------
-  phone: "780-289-2393",
+  phone: "780-499-2779",
   // Digits only, used for tel: links.
-  phoneHref: "+17802892393",
+  phoneHref: "+17804992779",
   email: "info@walkinbathexperts.com",
 
   // ---- Location & service area --------------------------------------------
@@ -588,11 +590,18 @@ export const financingPoints: { title: string; text: string; icon: IconName }[] 
 
 // ---------------------------------------------------------------------------
 //  FUNDING PROGRAMS
-//  Checked against the official pages in October 2026. Programs change, so
+//  Checked against the official pages in December 2026. Programs change, so
 //  review these each spring and fall (SHARP's rate is reviewed every April
 //  and October) and always point people to the official page.
 // ---------------------------------------------------------------------------
-export const fundingCheckedDate = "October 2026";
+export const fundingCheckedDate = "December 2026";
+
+/**
+ * Most the federal Home Accessibility Tax Credit can be worth for one tax year:
+ * $20,000 of costs times the lowest federal tax rate (14% for 2026). The rate
+ * has changed before (it was 15% up to 2024), so check it every January.
+ */
+export const taxCreditMax = "$2,800";
 
 export const fundingPrograms: {
   name: string;
@@ -614,7 +623,7 @@ export const fundingPrograms: {
       "Loans of up to $40,000",
       "For Albertans 65+ (only one spouse needs to be 65) with household income of $75,000 or less",
       "No monthly payments — repaid when the home is sold or is no longer your main residence",
-      "Low simple interest, set by the province (4.45% as of October 2026, reviewed every April and October)",
+      "Low simple interest, set by the province (4.45% as of December 2026, reviewed every April and October)",
       "You need to keep at least 25% equity in your home",
     ],
     url: "https://www.alberta.ca/seniors-home-adaptation-repair-program",
@@ -628,9 +637,9 @@ export const fundingPrograms: {
       "A non-refundable federal tax credit for renovations that make a home safer or more accessible for a senior or a person eligible for the disability tax credit — such as a walk-in tub or a walk-in shower that reduces the risk of a fall.",
     points: [
       "Claim up to $20,000 of eligible expenses per year (line 31285 of your return)",
-      "Worth 15% of eligible expenses — up to $3,000 back on your taxes",
+      `Worth 14% of eligible expenses for 2026, up to ${taxCreditMax} off the federal tax you owe (it is not paid out if you owe no tax)`,
       "For people 65+ at the end of the year, or eligible for the disability tax credit",
-      "Not reduced by grants, and the same expense may also qualify as a medical expense",
+      "Not reduced by grants. Since 2026, the same expense cannot also be claimed as a medical expense, so ask your tax preparer which one is better for you",
     ],
     url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html",
   },
@@ -719,7 +728,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "Are there government programs that help pay for a walk-in tub or shower?",
     answer:
-      "Often, yes. Alberta's Seniors Home Adaptation and Repair Program (SHARP) offers eligible seniors a low-interest home-equity loan with no monthly payments, and it lists bathroom projects and walk-in tubs among its examples. The federal Home Accessibility Tax Credit can return up to $3,000 on your taxes for renovations that make a home safer, such as a walk-in tub or shower, and some lower-income Albertans with significant mobility needs may qualify for a RAMP grant. See our Financing & Funding page for details, and we can help you work out which programs may apply.",
+      `Often, yes. Alberta's Seniors Home Adaptation and Repair Program (SHARP) offers eligible seniors a low-interest home-equity loan with no monthly payments, and it lists bathroom projects and walk-in tubs among its examples. The federal Home Accessibility Tax Credit can lower your federal tax by up to ${taxCreditMax} for renovations that make a home safer, such as a walk-in tub or shower, and some lower-income Albertans with significant mobility needs may qualify for a RAMP grant. See our Financing & Funding page for details, and we can help you work out which programs may apply.`,
   },
   {
     question: "Do you serve my community?",

@@ -6,6 +6,7 @@ import {
   faqs,
   pricing,
   showerPriceLabel,
+  taxCreditMax,
   siteImages,
   phoneLink,
   phoneDisplay,
@@ -419,11 +420,11 @@ export default function HomePage() {
                   <Icon name="government-funding" width={30} height={30} />
                 </span>
                 <p>
-                  <strong>Alberta seniors may pay much less.</strong> The
+                  <strong>Alberta seniors can get help paying.</strong> The
                   province&apos;s SHARP program lists bathroom projects and
                   walk-in tubs by name and offers a low-interest loan with no
                   monthly payments, and the
-                  federal Home Accessibility Tax Credit can return up to $3,000.{" "}
+                  federal Home Accessibility Tax Credit can lower your tax by up to {taxCreditMax}.{" "}
                   <Link href="/financing">See funding programs</Link>
                 </p>
               </div>
