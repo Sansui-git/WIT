@@ -97,6 +97,22 @@ export const guides: Guide[] = [
     published: "2026-12-27",
     updated: "2026-12-27",
   },
+  {
+    slug: "questions-to-ask-walk-in-tub-installer",
+    title: "12 Questions to Ask a Walk-In Tub Installer",
+    description:
+      "Twelve questions to ask any walk-in tub company before you sign: who does the work, what the quote includes, warranties, deposits, and the warning signs.",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+  },
+  {
+    slug: "alternatives-to-a-walk-in-tub",
+    title: "Six Alternatives to a Walk-In Tub",
+    description:
+      "Six other ways to make bathing safer, from grab bars to a walk-in shower: what each one is, who it suits, its limits, and when a walk-in tub is still better.",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+  },
 ];
 
 export function getGuide(slug: string): Guide {

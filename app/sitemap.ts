@@ -20,9 +20,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Date of the last real content update. Bump it when pages change.
   const lastModified = new Date("2026-12-27");
 
+  // A guide carries its own "updated" date, so Google sees which ones changed.
+  const guideDates = new Map(
+    guides.map((g) => [`/guides/${g.slug}`, new Date(g.updated)]),
+  );
+
   return paths.map((path) => ({
     url: `${base}${path === "/" ? "" : path}`,
-    lastModified,
+    lastModified: guideDates.get(path) ?? lastModified,
     changeFrequency: path === "/" ? "weekly" : "monthly",
     priority:
       path === "/"
