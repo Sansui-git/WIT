@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   }
 
   // Honeypot: silently accept bot submissions without processing.
-  if (str(body.company)) return NextResponse.json({ ok: true });
+  if (str(body.leave_blank)) return NextResponse.json({ ok: true });
 
   const name = str(body.name);
   const email = str(body.email);

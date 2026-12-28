@@ -167,9 +167,12 @@ export default function QuoteFlow() {
           </label>
         </div>
 
+        {/* Honeypot field: hidden from people, visible to bots. Do not name it
+            after anything a browser can fill in (company, website, address):
+            an auto-filled value would silently drop a real request. */}
         <div className={styles.honeypot} aria-hidden="true">
-          <label htmlFor="quote-company">Company</label>
-          <input id="quote-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+          <label htmlFor="quote-leave-blank">Leave this blank</label>
+          <input id="quote-leave-blank" name="leave_blank" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
         <label className={styles.consent}>
@@ -209,6 +212,8 @@ export default function QuoteFlow() {
       <div
         className={styles.bar}
         role="progressbar"
+        aria-label="Progress through the questions"
+        aria-valuetext={`Question ${q.number} of ${totalQuestions}`}
         aria-valuemin={0}
         aria-valuemax={totalQuestions}
         aria-valuenow={q.number}
