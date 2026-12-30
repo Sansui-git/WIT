@@ -244,6 +244,7 @@ export default function WalkInShowersPage() {
       <RelatedGuides
         slugs={[
           "tub-to-shower-conversion",
+          "curbless-or-low-threshold-shower",
           "ramp-grant-bathroom-alberta",
           "bathroom-safety-checklist",
         ]}

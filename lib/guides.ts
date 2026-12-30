@@ -113,6 +113,22 @@ export const guides: Guide[] = [
     published: "2026-12-28",
     updated: "2026-12-28",
   },
+  {
+    slug: "walk-in-tub-or-tub-cut-out",
+    title: "Walk-In Tub or Tub Cut-Out: Which Is Right?",
+    description:
+      "A new walk-in tub or a step cut into the tub you have? A plain comparison of the step, the soak, the work, the cost and the help available in Alberta.",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+  },
+  {
+    slug: "curbless-or-low-threshold-shower",
+    title: "Curbless or Low-Threshold Shower?",
+    description:
+      "The difference between a level-entry shower and one with a small step: who each one suits, what your floor allows, keeping water in, and how to decide.",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+  },
 ];
 
 export function getGuide(slug: string): Guide {

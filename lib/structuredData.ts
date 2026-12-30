@@ -55,7 +55,11 @@ export function localBusinessSchema() {
     slogan: siteConfig.tagline,
     // Ties this site to our Google Business Profile. No rating is given here:
     // Google does not accept a business marking up its own reviews.
-    sameAs: [siteConfig.google.profileUrl, siteConfig.facebookUrl],
+    sameAs: [
+      siteConfig.google.profileUrl,
+      siteConfig.facebookUrl,
+      ...Object.values<string>(siteConfig.listings).filter(Boolean),
+    ],
   };
 }
 
@@ -148,7 +152,7 @@ export function guideArticleSchema(guide: Guide) {
     mainEntityOfPage: url,
     datePublished: guide.published,
     dateModified: guide.updated,
-    image: `${siteConfig.url}/og-image.jpg`,
+    image: `${siteConfig.url}/share/guides/${guide.slug}.png`,
     author: {
       "@type": "Organization",
       "@id": `${siteConfig.url}/#business`,

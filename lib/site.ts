@@ -51,6 +51,17 @@ export const siteConfig = {
   },
   // Our Facebook page (company name).
   facebookUrl: "https://www.facebook.com/SeniorSafetySolutionsInc",
+  // Our pages on other listing sites. Paste the full address once each listing
+  // is live; empty ones are left out. They go into the site's structured data so
+  // Google and the AI searches can tell that every listing is the same company.
+  listings: {
+    bbb: "",
+    homestars: "",
+    yelp: "",
+    yellowPages: "",
+    houzz: "",
+    youtube: "",
+  },
 
   // Business hours (used in structured data). Adjust to your real hours.
   hours: [

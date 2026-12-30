@@ -117,7 +117,11 @@ export default function AlternativesGuidePage() {
         Alberta&apos;s RAMP grant lists bathtub cut-outs by name, up to
         $1,000, for people who qualify. We checked this in {fundingCheckedDate}.
         Our <Link href="/guides/ramp-grant-bathroom-alberta">RAMP guide</Link>{" "}
-        explains who can apply.
+        explains who can apply, and{" "}
+        <Link href="/guides/walk-in-tub-or-tub-cut-out">
+          walk-in tub or tub cut-out
+        </Link>{" "}
+        compares the two side by side.
       </p>
 
       <h2>6. A walk-in shower</h2>

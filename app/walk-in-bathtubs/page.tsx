@@ -170,6 +170,7 @@ export default function WalkInBathtubsPage() {
           "walk-in-tub-cost-edmonton",
           "is-a-walk-in-tub-worth-it",
           "will-a-walk-in-tub-fit",
+          "walk-in-tub-or-tub-cut-out",
         ]}
       />
 
