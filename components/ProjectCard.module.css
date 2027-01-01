@@ -1,0 +1,62 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+.card:hover {
+  box-shadow: var(--shadow);
+}
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--navy-100);
+}
+.img {
+  object-fit: cover;
+}
+.tag {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+.body h3 {
+  font-size: var(--fs-h4);
+}
+.body p {
+  flex: 1;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 !important;
+  margin-bottom: 0.5rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.meta svg {
+  color: var(--brass-dark);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}

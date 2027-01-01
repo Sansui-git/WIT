@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -11,6 +11,7 @@ import styles from "./Header.module.css";
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
 
   // Close the mobile menu whenever the route changes.
   useEffect(() => {
@@ -23,6 +24,18 @@ export default function Header() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  // Escape closes the mobile menu and puts the keyboard back on its button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuBtnRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   const isActive = (href: string) =>
@@ -78,6 +91,7 @@ export default function Header() {
 
           <button
             type="button"
+            ref={menuBtnRef}
             className={styles.menuBtn}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -94,6 +108,15 @@ export default function Header() {
         id="mobile-menu"
         className={`${styles.mobileMenu} ${open ? styles.mobileOpen : ""}`}
         hidden={!open}
+        // Tabbing past the last link would land on the page behind the menu.
+        onBlur={(e) => {
+          const to = e.relatedTarget as Node | null;
+          if (to && !e.currentTarget.contains(to) && to !== menuBtnRef.current) setOpen(false);
+        }}
+        // A tap on the page you are already on changes no route, so close here too.
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("a")) setOpen(false);
+        }}
       >
         <nav aria-label="Primary mobile">
           <ul>

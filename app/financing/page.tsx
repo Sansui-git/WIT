@@ -18,9 +18,9 @@ import { breadcrumbSchema } from "@/lib/structuredData";
 import styles from "./financing.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Financing & Funding",
+  title: "Walk-In Tub Financing & Alberta Funding",
   description:
-    "Ways to pay for a walk-in bathtub or walk-in shower in Alberta: a clear written quote, options to spread the cost, and help with SHARP, the Home Accessibility Tax Credit, and RAMP.",
+    "Ways to pay for a walk-in tub or shower in Alberta: a clear written quote, options to spread the cost, and help with SHARP, the tax credit, and RAMP.",
   path: "/financing",
 });
 
@@ -66,7 +66,7 @@ export default function FinancingPage() {
             <h2 id="programs-heading">Alberta and federal funding for walk-in tubs and showers</h2>
             <div className="rule" />
             <p className="lead">
-              Many Alberta seniors combine these programs. We are glad to help
+              You may be able to use more than one of these. We are glad to help
               you work out which ones may apply and what paperwork you need.
             </p>
           </div>
@@ -91,6 +91,10 @@ export default function FinancingPage() {
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
+                <Link href={`/guides/${prog.guide}`} className={styles.official}>
+                  Our plain guide to {prog.short}
+                  <Icon name="arrow-right" width={18} height={18} />
+                </Link>
                 <a
                   href={prog.url}
                   className={styles.official}

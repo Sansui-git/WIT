@@ -392,6 +392,9 @@
   font-weight: 600;
   margin: 0;
 }
+.areaChips a {
+  color: var(--navy);
+}
 .areaChips svg {
   color: var(--brass-dark);
   flex-shrink: 0;

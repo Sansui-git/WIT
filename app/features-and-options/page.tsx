@@ -8,9 +8,9 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Features & Options",
+  title: "Walk-In Tub Features & Options",
   description:
-    "Safety and comfort features available on walk-in bathtubs — low thresholds, watertight doors, built-in seats, grab bars, anti-scald controls, hydrotherapy jets, and more.",
+    "Walk-in bathtub safety and comfort features: low thresholds, watertight doors, built-in seats, grab bars, anti-scald controls, and hydrotherapy jets.",
   path: "/features-and-options",
 });
 

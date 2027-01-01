@@ -9,6 +9,7 @@
  */
 
 import type { IconName } from "@/components/Icon";
+import { hasProjects } from "./projects";
 
 export const siteConfig = {
   // ---- Business identity ---------------------------------------------------
@@ -37,6 +38,30 @@ export const siteConfig = {
   // ---- Web -----------------------------------------------------------------
   // Live domain (used for SEO, sitemap, canonical URLs, and structured data).
   url: "https://www.walkinbathexperts.com",
+
+  // ---- Google ------------------------------------------------------------
+  // Our Google Business Profile. The rating and review count are typed in by
+  // hand: when they change on Google, update them here, with the month.
+  google: {
+    profileUrl: "https://g.page/r/CaTxxQaXwXH9EBM",
+    reviewUrl: "https://g.page/r/CaTxxQaXwXH9EBM/review",
+    rating: "4.9",
+    reviewCount: 33,
+    checked: "December 2026",
+  },
+  // Our Facebook page (company name).
+  facebookUrl: "https://www.facebook.com/SeniorSafetySolutionsInc",
+  // Our pages on other listing sites. Paste the full address once each listing
+  // is live; empty ones are left out. They go into the site's structured data so
+  // Google and the AI searches can tell that every listing is the same company.
+  listings: {
+    bbb: "",
+    homestars: "",
+    yelp: "",
+    yellowPages: "",
+    houzz: "",
+    youtube: "",
+  },
 
   // Business hours (used in structured data). Adjust to your real hours.
   hours: [
@@ -133,6 +158,9 @@ export const primaryNav: NavItem[] = [
 /** Pages linked from the footer and sitemap but not the header. */
 export const secondaryPages: NavItem[] = [
   { label: "Tub or Shower? Guide", href: "/tub-or-shower" },
+  { label: "Guides", href: "/guides" },
+  // Appears by itself once the first real job is added in lib/projects.ts.
+  ...(hasProjects ? [{ label: "Our Work", href: "/our-work" }] : []),
 ];
 
 export const footerNav: NavItem[] = [
@@ -547,8 +575,9 @@ export const serviceAreas: string[] = [
   "St. Albert",
   "Sherwood Park",
   "Spruce Grove",
-  "Stony Plain",
   "Leduc",
+  "Camrose",
+  "Stony Plain",
   "Beaumont",
   "Fort Saskatchewan",
   "Devon",
@@ -597,7 +626,7 @@ export const fundingCheckedDate = "December 2026";
 
 /**
  * Most the federal Home Accessibility Tax Credit can be worth for one tax year:
- * $20,000 of costs times the lowest federal tax rate (14% for 2026). The rate
+ * $20,000 of costs times the lowest federal tax rate (14% since 2026). The rate
  * has changed before (it was 15% up to 2024), so check it every January.
  */
 export const taxCreditMax = "$2,800";
@@ -610,6 +639,8 @@ export const fundingPrograms: {
   summary: string;
   points: string[];
   url: string;
+  /** Our own plain-language guide (slug in lib/guides.ts). */
+  guide: string;
 }[] = [
   {
     name: "Seniors Home Adaptation and Repair Program",
@@ -626,6 +657,7 @@ export const fundingPrograms: {
       "You need to keep at least 25% equity in your home",
     ],
     url: "https://www.alberta.ca/seniors-home-adaptation-repair-program",
+    guide: "sharp-loan-walk-in-tub-alberta",
   },
   {
     name: "Home Accessibility Tax Credit",
@@ -636,11 +668,12 @@ export const fundingPrograms: {
       "A non-refundable federal tax credit for renovations that make a home safer or more accessible for a senior or a person eligible for the disability tax credit — such as a walk-in tub or a walk-in shower that reduces the risk of a fall.",
     points: [
       "Claim up to $20,000 of eligible expenses per year (line 31285 of your return)",
-      `Worth 14% of eligible expenses for 2026, up to ${taxCreditMax} off the federal tax you owe (it is not paid out if you owe no tax)`,
+      `Worth 14% of eligible expenses, up to ${taxCreditMax} off the federal tax you owe (it is not paid out if you owe no tax)`,
       "For people 65+ at the end of the year, or eligible for the disability tax credit",
       "Not reduced by grants. Since 2026, the same expense cannot also be claimed as a medical expense, so ask your tax preparer which one is better for you",
     ],
     url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html",
+    guide: "home-accessibility-tax-credit",
   },
   {
     name: "Residential Access Modification Program",
@@ -652,10 +685,11 @@ export const fundingPrograms: {
     points: [
       "Grants of up to $12,000 per year, and up to $24,000 within 10 years",
       "Income limits apply (for example, $36,900 for a single adult)",
-      "Covers permanent changes that help you get into and move around your home — bathroom eligibility is decided case by case",
+      "The guidelines list walk-in and wheel-in showers, grab bars and tub cut-outs (up to $1,000) by name. Walk-in tubs are not on the list, so ask RAMP first",
       "Two contractor quotes are required — we are happy to provide one",
     ],
     url: "https://www.alberta.ca/residential-access-modification-program",
+    guide: "ramp-grant-bathroom-alberta",
   },
 ];
 

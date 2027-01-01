@@ -11,10 +11,14 @@ import {
   phoneLink,
   phoneDisplay,
 } from "@/lib/site";
+import { townHref } from "@/lib/towns";
 import Icon, { type IconName } from "@/components/Icon";
 import ImageSlot from "@/components/ImageSlot";
 import FaqAccordion from "@/components/FaqAccordion";
 import ConsultationForm from "@/components/ConsultationForm";
+import GoogleRating from "@/components/GoogleRating";
+import ProjectCard from "@/components/ProjectCard";
+import { sortedProjects } from "@/lib/projects";
 import styles from "./home.module.css";
 
 /* Hero trust strip — factual only */
@@ -111,6 +115,9 @@ const promises: { icon: IconName; title: string; text: string }[] = [
     text: "Questions after installation? Call us and we will help.",
   },
 ];
+
+/* Finished jobs. Empty until the first real job is added in lib/projects.ts. */
+const recentWork = sortedProjects().slice(0, 3);
 
 export default function HomePage() {
   return (
@@ -374,6 +381,28 @@ export default function HomePage() {
       </section>
       )}
 
+      {/* ---- Recent work (appears once jobs are added) ----------------------- */}
+      {recentWork.length > 0 && (
+        <section className="section section--sand" aria-labelledby="work-heading">
+          <div className="container">
+            <div className="section-head section-head--center">
+              <h2 id="work-heading">Recent work in homes near you</h2>
+              <div className="rule" />
+            </div>
+            <div className="grid grid--3">
+              {recentWork.map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+            <div className="text-center mt-3">
+              <Link href="/our-work" className="btn btn--outline">
+                See all our work
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ---- Our promise --------------------------------------------------- */}
       <section className="section section--cream" aria-labelledby="promise-heading">
         <div className="container">
@@ -395,6 +424,9 @@ export default function HomePage() {
                 <p>{p.text}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-3">
+            <GoogleRating />
           </div>
         </div>
       </section>
@@ -470,12 +502,15 @@ export default function HomePage() {
               </div>
             </div>
             <ul className={styles.areaChips} aria-label="Communities we serve">
-              {serviceAreas.slice(0, 12).map((area) => (
-                <li key={area}>
-                  <Icon name="location" width={18} height={18} aria-hidden="true" />
-                  {area}
-                </li>
-              ))}
+              {serviceAreas.slice(0, 12).map((area) => {
+                const href = townHref(area);
+                return (
+                  <li key={area}>
+                    <Icon name="location" width={18} height={18} aria-hidden="true" />
+                    {href ? <Link href={href}>{area}</Link> : area}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

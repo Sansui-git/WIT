@@ -29,6 +29,11 @@ export function pageMetadata({
 }: PageMetaOptions): Metadata {
   const url = `${baseUrl}${path}`;
   const fullTitle = `${title} | ${siteConfig.companyName}`;
+  // Town pages and guides each have their own share picture with the page's
+  // title on it (made by app/share). Every other page uses the general one.
+  const image = /^\/(guides|service-areas)\/[a-z0-9-]+$/.test(path)
+    ? { ...shareImage, url: `/share${path}.png`, alt: title }
+    : shareImage;
 
   return {
     title,
@@ -41,13 +46,13 @@ export function pageMetadata({
       siteName: siteConfig.companyName,
       locale: "en_CA",
       type: "website",
-      images: [shareImage],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [shareImage.url],
+      images: [image.url],
     },
   };
 }

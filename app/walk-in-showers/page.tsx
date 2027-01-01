@@ -15,6 +15,7 @@ import Icon from "@/components/Icon";
 import ImageSlot from "@/components/ImageSlot";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
+import RelatedGuides from "@/components/RelatedGuides";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/structuredData";
 import styles from "./showers.module.css";
@@ -22,7 +23,7 @@ import styles from "./showers.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "Walk-In Showers & Tub-to-Shower Conversions",
   description:
-    "Walk-in showers for seniors in Edmonton — tub-to-shower conversions, low-threshold and curbless roll-in showers, with seats, grab bars, and slip-resistant floors. Alberta funding may help.",
+    "Walk-in showers for Edmonton seniors: tub-to-shower conversions and low-threshold or curbless showers with seats, grab bars, and slip-resistant floors.",
   path: "/walk-in-showers",
 });
 
@@ -239,6 +240,15 @@ export default function WalkInShowersPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        slugs={[
+          "tub-to-shower-conversion",
+          "curbless-or-low-threshold-shower",
+          "ramp-grant-bathroom-alberta",
+          "bathroom-safety-checklist",
+        ]}
+      />
 
       <ConsultationCTA
         heading="Find out what shower fits your bathroom"

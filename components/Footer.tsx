@@ -7,6 +7,7 @@ import {
   phoneDisplay,
   emailLink,
 } from "@/lib/site";
+import { townHref } from "@/lib/towns";
 import Icon from "./Icon";
 import styles from "./Footer.module.css";
 
@@ -54,9 +55,14 @@ export default function Footer() {
           <div>
             <p className={styles.colTitle}>Areas we serve</p>
             <ul className={styles.areas}>
-              {serviceAreas.slice(0, 12).map((area) => (
-                <li key={area}>{area}</li>
-              ))}
+              {serviceAreas.slice(0, 12).map((area) => {
+                const href = townHref(area);
+                return (
+                  <li key={area}>
+                    {href ? <Link href={href}>{area}</Link> : area}
+                  </li>
+                );
+              })}
             </ul>
             <Link href="/service-areas" className={styles.areasLink}>
               See all service areas

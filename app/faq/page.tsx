@@ -9,9 +9,9 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Frequently Asked Questions",
+  title: "Walk-In Tub & Shower Questions, Answered",
   description:
-    "Answers to common questions about walk-in bathtubs and walk-in showers — how they work, who they are for, fit, installation, cost, financing, and getting started in the Edmonton area.",
+    "Plain answers about walk-in bathtubs and walk-in showers in the Edmonton area: how they work, fit, installation, cost, and funding.",
   path: "/faq",
 });
 
@@ -34,6 +34,7 @@ export default function FaqPage() {
 
       <section className="section section--sand">
         <div className="container">
+          <h2 className="sr-only">All questions</h2>
           <FaqAccordion items={faqs} defaultOpen={-1} />
 
           <div className="text-center mt-3">

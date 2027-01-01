@@ -1,0 +1,56 @@
+.wrap {
+  text-align: center;
+}
+.left {
+  text-align: left;
+}
+.badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0.9rem 1.4rem;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+.badge:hover {
+  box-shadow: var(--shadow);
+}
+.stars {
+  display: inline-flex;
+  gap: 0.1rem;
+  color: var(--brass);
+}
+.stars :global(svg) path {
+  fill: currentColor;
+  fill-opacity: 1;
+}
+.count {
+  color: var(--ink-soft);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.note {
+  margin: 0.6rem auto 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.left .note {
+  margin-left: 0;
+}
+.left .badge {
+  justify-content: flex-start;
+}
