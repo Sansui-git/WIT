@@ -50,8 +50,9 @@ export default function WorthItGuidePage() {
         <li>
           <strong>You wait inside while it fills and drains.</strong> The door
           has to be closed before the water goes in, and the water has to be
-          gone before it opens. Fast-fill and fast-drain designs shorten the
-          wait, and an optional heated seat keeps you warm.
+          gone before it opens. Most of our tubs drain in under 90
+          seconds, and the fill time varies with the water pressure in your
+          home. An optional heated seat keeps you warm.
         </li>
         <li>
           <strong>It uses more hot water.</strong> A walk-in tub is deeper

@@ -406,7 +406,7 @@ export const tubVsShower: { topic: string; tub: string; shower: string }[] = [
   },
   {
     topic: "Time",
-    tub: "You sit inside while the tub fills and drains.",
+    tub: "You sit inside while the tub fills and drains. Most of our tubs drain in under 90 seconds; fill time depends on your home's water pressure.",
     shower: "Water on and off in seconds — no waiting.",
   },
   {
@@ -482,7 +482,7 @@ export const features: { title: string; text: string; icon: IconName }[] = [
   {
     title: "Fast-fill and fast-drain",
     icon: "quick-drain",
-    text: "Designed to fill and drain efficiently so you spend less time waiting in the tub.",
+    text: "Most of our tubs drain in under 90 seconds. Fill time varies with the water pressure in your home.",
   },
   {
     title: "Handheld shower",
@@ -727,7 +727,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "Do I have to wait in the tub while it fills and drains?",
     answer:
-      "Because the door seals watertight, you sit inside while the tub fills and drains. Many models are designed for faster filling and draining to reduce the wait, and options such as a handheld shower can make the experience more comfortable.",
+      "Because the door seals watertight, you sit inside while the tub fills and drains. Most of our tubs drain in under 90 seconds. Fill time varies with the water pressure in your home. Options such as a handheld shower can make the experience more comfortable.",
   },
   {
     question: "Is the water kept warm?",
