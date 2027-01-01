@@ -163,6 +163,7 @@ export const secondaryPages: NavItem[] = [
   { label: "Guides", href: "/guides" },
   // Appears by itself once the first real job is added in lib/projects.ts.
   ...(hasProjects ? [{ label: "Our Work", href: "/our-work" }] : []),
+  { label: "Get an Instant Quote", href: "/get-a-quote" },
 ];
 
 export const footerNav: NavItem[] = [
