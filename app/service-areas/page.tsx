@@ -4,6 +4,7 @@ import Link from "next/link";
 import { siteConfig, serviceAreas, phoneLink, phoneDisplay } from "@/lib/site";
 import { towns, townHref } from "@/lib/towns";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import JsonLd from "@/components/JsonLd";
@@ -80,7 +81,7 @@ export default function ServiceAreasPage() {
 
           <div className={styles.note}>
             <span className="icon-badge" aria-hidden="true">
-              <Icon name="phone" />
+              <Picture name="phone" />
             </span>
             <div>
               <h3>Don&apos;t see your community?</h3>

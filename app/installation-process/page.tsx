@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { installationSteps } from "@/lib/site";
-import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import JsonLd from "@/components/JsonLd";
@@ -41,7 +41,7 @@ export default function InstallationPage() {
                 </span>
                 <div className={styles.body}>
                   <h2 className={styles.title}>
-                    <Icon name={s.icon} width={30} height={30} className={styles.stepIcon} />
+                    <Picture name={s.icon} className={styles.stepIcon} />
                     {s.title}
                   </h2>
                   <p>{s.text}</p>
@@ -63,7 +63,7 @@ export default function InstallationPage() {
           <div className="grid grid--3">
             <div className="card">
               <span className="icon-badge" aria-hidden="true">
-                <Icon name="hours" />
+                <Picture name="hours" />
               </span>
               <h3>On your schedule</h3>
               <p>
@@ -73,7 +73,7 @@ export default function InstallationPage() {
             </div>
             <div className="card">
               <span className="icon-badge" aria-hidden="true">
-                <Icon name="aging-in-place" />
+                <Picture name="aging-in-place" />
               </span>
               <h3>Respect for your home</h3>
               <p>
@@ -83,7 +83,7 @@ export default function InstallationPage() {
             </div>
             <div className="card">
               <span className="icon-badge" aria-hidden="true">
-                <Icon name="transferable-warranty" />
+                <Picture name="transferable-warranty" />
               </span>
               <h3>We stand behind our work</h3>
               <p>

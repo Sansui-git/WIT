@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { tubVsShower, tubChoosers, showerChoosers } from "@/lib/site";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import RelatedGuides from "@/components/RelatedGuides";
@@ -45,7 +46,7 @@ export default function TubOrShowerPage() {
             <div className={`card card--accent ${styles.choice}`}>
               <div className={styles.choiceHead}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name="walk-in-tub" />
+                  <Picture name="walk-in-tub" />
                 </span>
                 <h3>A walk-in tub may suit you if…</h3>
               </div>
@@ -62,7 +63,7 @@ export default function TubOrShowerPage() {
             <div className={`card card--accent ${styles.choice}`}>
               <div className={styles.choiceHead}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name="walk-in-shower" />
+                  <Picture name="walk-in-shower" />
                 </span>
                 <h3>A walk-in shower may suit you if…</h3>
               </div>
@@ -100,13 +101,13 @@ export default function TubOrShowerPage() {
                   </th>
                   <th scope="col">
                     <span className={styles.colHead}>
-                      <Icon name="walk-in-tub" width={28} height={28} aria-hidden="true" />
+                      <Picture name="walk-in-tub" />
                       Walk-in tub
                     </span>
                   </th>
                   <th scope="col">
                     <span className={styles.colHead}>
-                      <Icon name="walk-in-shower" width={28} height={28} aria-hidden="true" />
+                      <Picture name="walk-in-shower" />
                       Walk-in shower
                     </span>
                   </th>

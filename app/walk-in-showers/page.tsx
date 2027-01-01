@@ -11,6 +11,7 @@ import {
   phoneDisplay,
 } from "@/lib/site";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import ImageSlot from "@/components/ImageSlot";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
@@ -119,7 +120,7 @@ export default function WalkInShowersPage() {
             {showerProducts.map((p) => (
               <div key={p.name} className="card card--accent">
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={p.icon} />
+                  <Picture name={p.icon} />
                 </span>
                 <h3>{p.name}</h3>
                 <p>{p.summary}</p>
@@ -146,7 +147,7 @@ export default function WalkInShowersPage() {
             {showerFeatures.map((f) => (
               <div key={f.title} className={`card ${styles.feature}`}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={f.icon} />
+                  <Picture name={f.icon} />
                 </span>
                 <div>
                   <h3 className={styles.featureTitle}>{f.title}</h3>
@@ -163,7 +164,7 @@ export default function WalkInShowersPage() {
         <div className="container">
           <div className={styles.chooseCard}>
             <span className={styles.chooseIcon} aria-hidden="true">
-              <Icon name="tub-to-shower" width={44} height={44} />
+              <Picture name="tub-to-shower" />
             </span>
             <div className={styles.chooseCopy}>
               <h2 id="choose-heading">Not sure if a tub or a shower is right?</h2>

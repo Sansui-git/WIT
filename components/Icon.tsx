@@ -9,8 +9,8 @@ import type { SVGProps } from "react";
 
 const iconNames = ["walk-in-tub", "low-step-entry", "grab-bar", "non-slip-floor", "hydrotherapy-jets", "air-bath", "built-in-seat", "heated-seat", "handheld-shower", "tub-to-shower", "walk-in-shower", "curbless-entry", "shower-seat", "wall-panels", "quick-drain", "leakproof-door", "anti-scald", "chromotherapy", "easy-controls", "one-day-install", "certified-installer", "lifetime-warranty", "transferable-warranty", "free-assessment", "no-pressure", "cancellation-10-day", "transparent-pricing", "government-funding", "home-equity-loan", "tax-credit", "financing", "caregiver", "fall-prevention", "aging-in-place", "local-alberta", "senior-discount", "phone", "email", "location", "hours", "star-review", "quote-request", "check", "arrow-right", "menu", "close", "chevron-down"] as const;
 
-/** Older names kept so existing content in lib/site.ts keeps working. */
-const aliases = {
+/** Exported for Picture. Older names kept so existing content in lib/site.ts keeps working. */
+export const aliases = {
   "map-pin": "location", wrench: "certified-installer", home: "free-assessment", chat: "no-pressure",
   door: "walk-in-tub", chair: "built-in-seat", support: "grab-bar", water: "hydrotherapy-jets",
   independence: "aging-in-place", heart: "caregiver", mail: "email", shield: "lifetime-warranty",

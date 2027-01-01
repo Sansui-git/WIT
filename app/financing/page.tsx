@@ -9,6 +9,7 @@ import {
   phoneDisplay,
 } from "@/lib/site";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import JsonLd from "@/components/JsonLd";
@@ -44,7 +45,7 @@ export default function FinancingPage() {
             {financingPoints.map((p) => (
               <div key={p.title} className={`card card--accent ${styles.point}`}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={p.icon} />
+                  <Picture name={p.icon} />
                 </span>
                 <div>
                   <h2 className={styles.pointTitle}>{p.title}</h2>
@@ -74,7 +75,7 @@ export default function FinancingPage() {
               <article key={prog.short} className={`card ${styles.program}`}>
                 <div className={styles.programHead}>
                   <span className="icon-badge" aria-hidden="true">
-                    <Icon name={prog.icon} />
+                    <Picture name={prog.icon} />
                   </span>
                   <div>
                     <p className={styles.kind}>{prog.kind}</p>

@@ -30,8 +30,6 @@
 }
 .programHead :global(.icon-badge) {
   margin-bottom: 0;
-  background: var(--navy-100);
-  color: var(--navy);
 }
 .kind {
   font-size: 0.95rem;

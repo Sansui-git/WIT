@@ -12,6 +12,7 @@ import {
 } from "@/lib/site";
 import { townHref } from "@/lib/towns";
 import Icon, { type IconName } from "@/components/Icon";
+import Picture from "@/components/Picture";
 import ImageSlot from "@/components/ImageSlot";
 import FaqAccordion from "@/components/FaqAccordion";
 import ConsultationForm from "@/components/ConsultationForm";
@@ -160,7 +161,7 @@ export default function HomePage() {
             {heroTrust.map((t) => (
               <li key={t.label}>
                 <span className={styles.trustIcon} aria-hidden="true">
-                  <Icon name={t.icon} width={30} height={30} />
+                  <Picture name={t.icon} />
                 </span>
                 <span>{t.label}</span>
               </li>
@@ -190,7 +191,7 @@ export default function HomePage() {
               {saferFeatures.map((f) => (
                 <div key={f.title} className={`card ${styles.saferCard}`}>
                   <span className="icon-badge" aria-hidden="true">
-                    <Icon name={f.icon} />
+                    <Picture name={f.icon} />
                   </span>
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
@@ -232,7 +233,7 @@ export default function HomePage() {
             ].map((o) => (
               <Link key={o.href} href={o.href} className={`card card--accent ${styles.optionCard}`}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={o.icon} />
+                  <Picture name={o.icon} />
                 </span>
                 <h3>{o.title}</h3>
                 <p>{o.text}</p>
@@ -271,7 +272,7 @@ export default function HomePage() {
                 <div className={styles.audienceBody}>
                   {siteImages[a.imgKey] && (
                     <span className={styles.audienceIcon} aria-hidden="true">
-                      <Icon name={a.icon} width={22} height={22} />
+                      <Picture name={a.icon} />
                     </span>
                   )}
                   <h3>{a.title}</h3>
@@ -417,7 +418,7 @@ export default function HomePage() {
             {promises.map((p) => (
               <div key={p.title} className={`card ${styles.promiseCard}`}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={p.icon} />
+                  <Picture name={p.icon} />
                 </span>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
@@ -445,7 +446,7 @@ export default function HomePage() {
               </ul>
               <div className={styles.fundingNote}>
                 <span className={styles.fundingIcon} aria-hidden="true">
-                  <Icon name="government-funding" width={30} height={30} />
+                  <Picture name="government-funding" />
                 </span>
                 <p>
                   <strong>Alberta seniors can get help paying.</strong> The

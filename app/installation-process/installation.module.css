@@ -53,7 +53,10 @@
 .title {
   font-size: var(--fs-h4);
   font-family: var(--font-serif);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }
 .body p {
   color: var(--ink-soft);
@@ -74,8 +77,7 @@
 }
 
 .stepIcon {
-  display: inline-block;
-  vertical-align: -0.3em;
-  margin-right: 0.55rem;
-  color: var(--brass-dark);
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
 }

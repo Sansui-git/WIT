@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { products, benefits, siteImages, phoneLink, phoneDisplay } from "@/lib/site";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import ImageSlot from "@/components/ImageSlot";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
@@ -111,7 +112,7 @@ export default function WalkInBathtubsPage() {
             {products.map((p) => (
               <div key={p.name} className="card card--accent">
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={p.icon} />
+                  <Picture name={p.icon} />
                 </span>
                 <h3>{p.name}</h3>
                 <p>{p.summary}</p>
@@ -155,7 +156,7 @@ export default function WalkInBathtubsPage() {
             {benefits.map((b) => (
               <div key={b.title} className="card">
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={b.icon} />
+                  <Picture name={b.icon} />
                 </span>
                 <h3>{b.title}</h3>
                 <p>{b.text}</p>

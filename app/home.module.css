@@ -76,7 +76,8 @@
 }
 .trustIcon {
   display: inline-flex;
-  color: var(--brass-dark);
+  width: 56px;
+  height: 56px;
   flex-shrink: 0;
 }
 @media (max-width: 820px) {
@@ -146,11 +147,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: #fff;
+  width: 72px;
+  height: 72px;
   margin-bottom: 0.8rem;
 }
 .audienceBody h3 {
@@ -273,7 +271,8 @@
 .fundingIcon {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--navy);
+  width: 64px;
+  height: 64px;
 }
 .pricingLayout {
   display: grid;

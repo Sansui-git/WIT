@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eaf2ff"/><stop offset="1" stop-color="#cfdffa"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd169"/><stop offset="1" stop-color="#e59f17"/></linearGradient>
+<linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f59c2"/><stop offset="1" stop-color="#17347d"/></linearGradient>
+<clipPath id="tile"><rect x="4" y="4" width="88" height="88" rx="21"/></clipPath></defs><g clip-path="url(#tile)"><path d="M4 4h88v88H4z" fill="url(#wall)"/><circle cx="48" cy="46" r="35" fill="#fff" opacity=".5"/></g><path d="M48 13l30 10v22c0 20-12 32-30 39-18-7-30-19-30-39V23z" fill="url(#navy)"/><path d="M48 13l30 10v22c0 20-12 32-30 39z" fill="#0f2763" opacity=".28"/><path transform="translate(48 46)" d="M0-19l5.6 12 13.1 1.6-9.7 9 2.6 13L0 10.2-11.6 16.6l2.6-13-9.7-9L-5.6-7z" fill="url(#gold)" stroke="#ffe3a3" stroke-width="1.5"/></svg>

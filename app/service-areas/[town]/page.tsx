@@ -12,6 +12,7 @@ import { towns, getTown, townHref } from "@/lib/towns";
 import { projectsInTown } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import ConsultationCTA from "@/components/ConsultationCTA";
@@ -115,7 +116,7 @@ export default function TownPage({ params }: TownPageProps) {
           <div className="grid grid--3">
             <div className="card">
               <span className="icon-badge" aria-hidden="true">
-                <Icon name="walk-in-tub" />
+                <Picture name="walk-in-tub" />
               </span>
               <h3>Walk-in bathtubs</h3>
               <p>
@@ -129,7 +130,7 @@ export default function TownPage({ params }: TownPageProps) {
             </div>
             <div className="card">
               <span className="icon-badge" aria-hidden="true">
-                <Icon name="walk-in-shower" />
+                <Picture name="walk-in-shower" />
               </span>
               <h3>Walk-in showers</h3>
               <p>
@@ -143,7 +144,7 @@ export default function TownPage({ params }: TownPageProps) {
             </div>
             <div className="card">
               <span className="icon-badge" aria-hidden="true">
-                <Icon name="tub-to-shower" />
+                <Picture name="tub-to-shower" />
               </span>
               <h3>Not sure which?</h3>
               <p>
@@ -174,7 +175,7 @@ export default function TownPage({ params }: TownPageProps) {
             <div>
               <div className={`card ${styles.visitCard}`}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name="free-assessment" />
+                  <Picture name="free-assessment" />
                 </span>
                 <div>
                   <h3>Your free in-home visit</h3>

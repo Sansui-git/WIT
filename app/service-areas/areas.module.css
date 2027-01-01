@@ -49,7 +49,7 @@
   padding: clamp(1.5rem, 3vw, 2rem);
   margin-top: 2.5rem;
 }
-.note .icon-badge {
+.note :global(.icon-badge) {
   margin-bottom: 0;
 }
 .note h3 {

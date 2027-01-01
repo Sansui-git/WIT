@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { features } from "@/lib/site";
-import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import JsonLd from "@/components/JsonLd";
@@ -50,7 +50,7 @@ export default function FeaturesPage() {
             {safetyFeatures.map((f) => (
               <div key={f.title} className="card card--accent">
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={f.icon} />
+                  <Picture name={f.icon} />
                 </span>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
@@ -77,7 +77,7 @@ export default function FeaturesPage() {
             {comfortFeatures.map((f) => (
               <div key={f.title} className="card">
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={f.icon} />
+                  <Picture name={f.icon} />
                 </span>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
@@ -91,7 +91,7 @@ export default function FeaturesPage() {
       <section className="section section--band">
         <div className="container container--narrow text-center">
           <span className="icon-badge" aria-hidden="true" style={{ marginInline: "auto" }}>
-            <Icon name="free-assessment" />
+            <Picture name="free-assessment" />
           </span>
           <h2>Not sure which options you need?</h2>
           <p className="lead">
