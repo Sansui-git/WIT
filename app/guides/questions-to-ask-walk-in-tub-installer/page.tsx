@@ -19,9 +19,9 @@ export default function InstallerQuestionsGuidePage() {
       intro="A walk-in tub is a big purchase, and the company that installs it matters as much as the tub. Ask these twelve questions of every company you talk to, including us."
     >
       <p>
-        You do not need to ask them all at once. Take this list to each visit
-        and write the answers down. Then you can compare companies side by
-        side afterwards.
+        You do not need to ask them all at once. Have this list ready
+        for each company you speak to, and write the answers down. Then you
+        can compare them side by side afterwards.
       </p>
 
       <h2>The people and the visit</h2>
@@ -188,7 +188,7 @@ export default function InstallerQuestionsGuidePage() {
           <strong>How we answer the first few.</strong> Our own installers do
           the work. The in-home visit is free, we check your hot water tank
           while we are there, and we leave you a written quote. We do not give
-          prices over the phone. Bring the rest of this list to{" "}
+          prices over the phone. Have the rest of this list ready for{" "}
           <Link href="/request-a-consultation">your visit</Link> and ask us
           every one.
         </p>
