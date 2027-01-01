@@ -108,6 +108,11 @@ export default function Header() {
         id="mobile-menu"
         className={`${styles.mobileMenu} ${open ? styles.mobileOpen : ""}`}
         hidden={!open}
+        // Tabbing past the last link would land on the page behind the menu.
+        onBlur={(e) => {
+          const to = e.relatedTarget as Node | null;
+          if (to && !e.currentTarget.contains(to) && to !== menuBtnRef.current) setOpen(false);
+        }}
         // A tap on the page you are already on changes no route, so close here too.
         onClick={(e) => {
           if ((e.target as HTMLElement).closest("a")) setOpen(false);

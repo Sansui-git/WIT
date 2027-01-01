@@ -265,7 +265,7 @@ export default function TownPage({ params }: TownPageProps) {
       <section className="section section--sand" aria-labelledby="town-faq">
         <div className="container container--narrow">
           <div className="section-head section-head--center">
-            <h2 id="town-faq">Questions we hear in {town.name}</h2>
+            <h2 id="town-faq">Common questions in {town.name}</h2>
             <div className="rule" />
           </div>
           <FaqAccordion items={town.faqs} />

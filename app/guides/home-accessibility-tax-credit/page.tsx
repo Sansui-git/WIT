@@ -34,7 +34,7 @@ export default function TaxCreditGuidePage() {
 
       <h2>What it is worth</h2>
       <p>
-        You can claim up to $20,000 of costs a year for a home. For 2026 the
+        You can claim up to $20,000 of costs a year for a home. Since 2026 the
         credit is 14% of what you claim, so the most it can take off your
         federal tax is {taxCreditMax}. For example, $10,000 of costs would
         lower your tax by up to $1,400.
@@ -78,7 +78,7 @@ export default function TaxCreditGuidePage() {
       <h2>A rule that changed for 2026</h2>
       <p>
         Before 2026, one bill could be claimed under both this credit and the
-        medical expense credit. That ended on January 1, 2026. The CRA page may still show the 2025 rule. A tub or shower
+        medical expense credit. That ended on January 1, 2026. Older articles may still describe the old rule. A tub or shower
         may fit under either one, so ask your tax preparer which is better for
         you.
       </p>

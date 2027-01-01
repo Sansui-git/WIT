@@ -107,7 +107,7 @@ export const towns: Town[] = [
       "Walk-in tubs and walk-in showers for Sherwood Park and Strathcona County homes. Free in-home visit, clear written quote, help with Alberta funding.",
     about: [
       "Sherwood Park sits right on Edmonton's east side, so it is one of the communities we visit most easily. We serve the whole hamlet as well as the acreages and smaller communities of Strathcona County around it.",
-      "Many people here have lived in the same house for decades and want to stay in it. A bathroom that is safe to use on your own is often the change that makes that possible, and it is the kind of work we do every day.",
+      "Many people here have lived in the same house for decades and want to stay in it. A bathroom that is safe to use on your own is often the change that makes that possible, and it is the work we do.",
     ],
     homesHeading: "Homes in Sherwood Park and the county",
     homes: [
@@ -157,7 +157,7 @@ export const towns: Town[] = [
     metaDescription:
       "Walk-in tubs and walk-in showers installed in St. Albert. Free in-home consultation, clear written quote, and help with Alberta seniors funding.",
     about: [
-      "St. Albert borders Edmonton on the northwest, and we are there regularly. We serve the whole city, from the established neighbourhoods near the Sturgeon River to the newer areas in the north.",
+      "St. Albert borders Edmonton on the northwest. We serve the whole city, from the established neighbourhoods near the Sturgeon River to the newer areas in the north.",
       "A lot of St. Albert families are helping a parent stay in the home they raised their children in. If that is you, we are glad to meet with you and your parent together, answer every question, and leave you with a written quote to think over in your own time.",
     ],
     homesHeading: "Homes in St. Albert",
@@ -184,7 +184,7 @@ export const towns: Town[] = [
       {
         question: "Can you meet with me and my parent together in St. Albert?",
         answer:
-          "Yes, and we encourage it. Many of our visits include an adult son or daughter. We explain everything to both of you in plain language, and nobody is asked to decide on the day.",
+          "Yes, and we encourage it. An adult son or daughter is welcome at the visit. We explain everything to both of you in plain language, and nobody is asked to decide on the day.",
       },
       {
         question: "The only full bathroom is upstairs. Can you still help?",

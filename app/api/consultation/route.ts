@@ -59,7 +59,7 @@ function line(value: unknown, max = 200): string {
 }
 
 function isEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(value);
 }
 
 function escapeHtml(value: string): string {
@@ -135,15 +135,14 @@ async function deliverLead(lead: Lead): Promise<void> {
   const resend = new Resend(RESEND_API_KEY);
   const { subject, text, html } = buildEmail(lead);
 
-  const { error } = await resend.emails.send({
-    from: LEAD_FROM_EMAIL,
-    to: [LEAD_TO_EMAIL],
-    subject,
-    text,
-    html,
-    // Let the business reply straight to the customer when an email is given.
-    ...(lead.email ? { replyTo: lead.email } : {}),
-  });
+  const message = { from: LEAD_FROM_EMAIL, to: [LEAD_TO_EMAIL], subject, text, html };
+  // Let the business reply straight to the customer when an email is given.
+  let { error } = await resend.emails.send(
+    lead.email ? { ...message, replyTo: lead.email } : message
+  );
+  // An odd address can be refused as the reply address. The request matters
+  // more, and the address is in the email itself, so send once more without it.
+  if (error && lead.email) ({ error } = await resend.emails.send(message));
 
   if (error) {
     throw new Error(error.message || "Resend send failed");

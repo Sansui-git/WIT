@@ -626,7 +626,7 @@ export const fundingCheckedDate = "December 2026";
 
 /**
  * Most the federal Home Accessibility Tax Credit can be worth for one tax year:
- * $20,000 of costs times the lowest federal tax rate (14% for 2026). The rate
+ * $20,000 of costs times the lowest federal tax rate (14% since 2026). The rate
  * has changed before (it was 15% up to 2024), so check it every January.
  */
 export const taxCreditMax = "$2,800";
@@ -668,7 +668,7 @@ export const fundingPrograms: {
       "A non-refundable federal tax credit for renovations that make a home safer or more accessible for a senior or a person eligible for the disability tax credit — such as a walk-in tub or a walk-in shower that reduces the risk of a fall.",
     points: [
       "Claim up to $20,000 of eligible expenses per year (line 31285 of your return)",
-      `Worth 14% of eligible expenses for 2026, up to ${taxCreditMax} off the federal tax you owe (it is not paid out if you owe no tax)`,
+      `Worth 14% of eligible expenses, up to ${taxCreditMax} off the federal tax you owe (it is not paid out if you owe no tax)`,
       "For people 65+ at the end of the year, or eligible for the disability tax credit",
       "Not reduced by grants. Since 2026, the same expense cannot also be claimed as a medical expense, so ask your tax preparer which one is better for you",
     ],

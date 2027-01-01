@@ -85,9 +85,9 @@ export const guides: Guide[] = [
     slug: "home-accessibility-tax-credit",
     title: "The Home Accessibility Tax Credit, Explained",
     description:
-      "How the federal Home Accessibility Tax Credit works for a walk-in tub or shower: who can claim, what it is worth in 2026, and the receipts to keep.",
+      "How the federal Home Accessibility Tax Credit works for a walk-in tub or shower: who can claim, what it is worth, and the receipts to keep.",
     published: "2026-12-27",
-    updated: "2026-12-27",
+    updated: "2027-01-01",
   },
   {
     slug: "helping-a-parent-bathe-safely",

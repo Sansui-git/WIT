@@ -31,7 +31,8 @@ const navy = "#12295e";
 const brass = "#f0b429";
 
 export function GET(_req: Request, { params }: { params: { path: string[] } }) {
-  const card = cards[params.path.join("/")];
+  const key = params.path.join("/");
+  const card = Object.hasOwn(cards, key) ? cards[key] : undefined;
   if (!card) return new Response("Not found", { status: 404 });
   const titleSize = card.title.length > 58 ? 62 : card.title.length > 40 ? 72 : 84;
 

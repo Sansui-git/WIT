@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Date of the last real content update. Bump it when pages change.
-  const lastModified = new Date("2026-12-27");
+  const lastModified = new Date("2027-01-01");
 
   // A guide carries its own "updated" date, so Google sees which ones changed.
   const guideDates = new Map(
