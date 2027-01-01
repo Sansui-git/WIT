@@ -15,6 +15,6 @@ export default function Picture({ name, className }: PictureProps) {
   const file = name in aliases ? aliases[name as keyof typeof aliases] : name;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- tiny SVG, nothing to optimise
-    <img src={`/pictures/${file}.svg`} alt="" width={80} height={80} decoding="async" className={className} />
+    <img src={`/pictures/${file}.svg`} alt="" width={80} height={80} loading="lazy" decoding="async" className={className} />
   );
 }
