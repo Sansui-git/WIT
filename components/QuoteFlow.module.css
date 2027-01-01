@@ -26,7 +26,11 @@
   transition: width 0.25s ease;
 }
 
+.title:focus {
+  outline: none;
+}
 .title {
+  scroll-margin-top: 6rem;
   margin-bottom: 0.5rem;
 }
 .help {

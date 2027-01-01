@@ -183,6 +183,13 @@ export const quoteQuestions: QuoteQuestion[] = [
   },
 ];
 
+/**
+ * False until at least one answer changes the price. Until then the page and
+ * the emails say "projects start from", because the number is the same for
+ * everyone and is not an estimate of this customer's bathroom.
+ */
+export const hasPricing = quoteQuestions.some((q) => q.options.some((o) => o.price !== 0));
+
 /** Answers are stored as arrays of option values (one entry for single-choice). */
 export type QuoteAnswers = Record<string, string[]>;
 

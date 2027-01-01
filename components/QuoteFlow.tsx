@@ -8,6 +8,7 @@ import {
   totalQuestions,
   calculatePrice,
   formatPrice,
+  hasPricing,
   summarizeAnswers,
   type QuoteAnswers,
 } from "@/lib/quote";
@@ -27,16 +28,39 @@ export default function QuoteFlow() {
   const [error, setError] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
 
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const shownAt = useRef(0);
+  const started = useRef(false);
+  // What was typed on the last step, kept for when the customer goes back.
+  const typed = useRef<Record<string, string>>({});
+
+  // Each new question replaces the last one, so move the reader to its title.
+  useEffect(() => {
+    shownAt.current = Date.now();
+    if (!started.current) return;
+    titleRef.current?.focus({ preventScroll: true });
+    topRef.current?.scrollIntoView({ block: "nearest" });
+  }, [step]);
+
   // Bring the estimate into view once the quote is sent.
   useEffect(() => {
-    if (status === "sent") topRef.current?.scrollIntoView({ block: "start" });
+    if (status !== "sent") return;
+    titleRef.current?.focus({ preventScroll: true });
+    topRef.current?.scrollIntoView({ block: "start" });
   }, [status]);
+
+  function goTo(next: number) {
+    started.current = true;
+    setStep(next);
+  }
 
   const asking = step < quoteQuestions.length;
   const q = quoteQuestions[step];
   const picked = asking ? answers[q.id] ?? [] : [];
 
   function choose(value: string) {
+    // The second tap of a double tap must not answer the next question.
+    if (Date.now() - shownAt.current < 400) return;
     if (q.multiple) {
       setAnswers((a) => {
         const cur = a[q.id] ?? [];
@@ -48,7 +72,7 @@ export default function QuoteFlow() {
       return;
     }
     setAnswers((a) => ({ ...a, [q.id]: [value] }));
-    setStep((s) => s + 1);
+    goTo(step + 1);
   }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -83,12 +107,15 @@ export default function QuoteFlow() {
   if (status === "sent") {
     return (
       <div className={styles.card} role="status" ref={topRef} style={{ scrollMarginTop: "6rem" }}>
-        <span className={styles.estimateTag}>Estimate</span>
-        <h2 className={styles.title}>Your quote is on its way</h2>
+        <span className={styles.estimateTag}>{hasPricing ? "Estimate" : "Projects start from"}</span>
+        <h2 className={styles.title} tabIndex={-1} ref={titleRef}>
+          {hasPricing ? "Your quote is on its way" : "Thank you. We have your answers."}
+        </h2>
         <p className={styles.price}>{formatPrice(calculatePrice(answers))}</p>
         <p className={styles.help}>
-          This estimate is based on your answers. We have emailed you a copy.
-          Your price is confirmed at your free in-home visit.
+          {hasPricing
+            ? "This estimate is based on your answers. We have emailed you a copy. Your price is confirmed at your free in-home visit."
+            : "Your own price depends on the tub, the options you choose and your bathroom. We have emailed you a copy of your answers, and we put your price in writing after your free in-home visit."}
         </p>
 
         <div className={styles.nextStep}>
@@ -118,9 +145,16 @@ export default function QuoteFlow() {
 
   if (!asking) {
     return (
-      <form className={styles.card} onSubmit={submit}>
+      <form
+        className={styles.card}
+        onSubmit={submit}
+        onChange={(e) => {
+          const data = new FormData(e.currentTarget);
+          typed.current = Object.fromEntries(data.entries()) as Record<string, string>;
+        }}
+      >
         <p className={styles.progress}>Last step</p>
-        <h2 className={styles.title}>Where should we send your quote?</h2>
+        <h2 className={styles.title} tabIndex={-1} ref={titleRef}>Where should we send your quote?</h2>
         <p className={styles.help}>
           You will see your estimate on the next screen, and we will email you a
           copy. We only use your details to send your quote and book your free
@@ -130,23 +164,23 @@ export default function QuoteFlow() {
         <div className={styles.fields}>
           <label>
             Full name
-            <input name="name" required autoComplete="name" />
+            <input name="name" required autoComplete="name" defaultValue={typed.current.name} />
           </label>
           <label>
             Phone
-            <input name="phone" type="tel" required autoComplete="tel" />
+            <input name="phone" type="tel" required autoComplete="tel" defaultValue={typed.current.phone} />
           </label>
           <label>
             Email
-            <input name="email" type="email" required autoComplete="email" />
+            <input name="email" type="email" required autoComplete="email" defaultValue={typed.current.email} />
           </label>
           <label>
             Town or city
-            <input name="town" required autoComplete="address-level2" />
+            <input name="town" required autoComplete="address-level2" defaultValue={typed.current.town} />
           </label>
           <label>
             Who is this for?
-            <select name="who" defaultValue="">
+            <select name="who" defaultValue={typed.current.who ?? ""}>
               <option value="" disabled>
                 Choose one
               </option>
@@ -158,7 +192,7 @@ export default function QuoteFlow() {
           </label>
           <label>
             Best time to call
-            <select name="time" defaultValue="Any time">
+            <select name="time" defaultValue={typed.current.time ?? "Any time"}>
               <option>Any time</option>
               <option>Morning</option>
               <option>Afternoon</option>
@@ -197,7 +231,7 @@ export default function QuoteFlow() {
         >
           {status === "sending" ? "Sending…" : "Show and send my quote"}
         </button>
-        <button type="button" className={styles.back} onClick={() => setStep(step - 1)}>
+        <button type="button" className={styles.back} onClick={() => goTo(step - 1)}>
           ← Back
         </button>
       </form>
@@ -205,7 +239,7 @@ export default function QuoteFlow() {
   }
 
   return (
-    <div className={styles.card}>
+    <div className={styles.card} ref={topRef} style={{ scrollMarginTop: "6rem" }}>
       <p className={styles.progress}>
         Question {q.number} of {totalQuestions}
       </p>
@@ -221,20 +255,19 @@ export default function QuoteFlow() {
         <span style={{ width: `${(q.number / totalQuestions) * 100}%` }} />
       </div>
 
-      <h2 className={styles.title}>{q.title}</h2>
+      <h2 className={styles.title} tabIndex={-1} ref={titleRef}>{q.title}</h2>
       {q.help && <p className={styles.help}>{q.help}</p>}
 
       <div
         className={`${styles.grid} ${q.options.some((o) => o.image) ? "" : styles.list}`}
-        role={q.multiple ? "group" : "radiogroup"}
+        role="group"
         aria-label={q.title}
       >
         {q.options.map((o) => (
           <button
             key={o.value}
             type="button"
-            role={q.multiple ? "checkbox" : "radio"}
-            aria-checked={picked.includes(o.value)}
+            aria-pressed={picked.includes(o.value)}
             className={`${styles.option} ${picked.includes(o.value) ? styles.selected : ""}`}
             onClick={() => choose(o.value)}
           >
@@ -252,14 +285,14 @@ export default function QuoteFlow() {
           className="btn btn--primary btn--lg"
           style={{ marginTop: "1.5rem" }}
           disabled={picked.length === 0}
-          onClick={() => setStep((s) => s + 1)}
+          onClick={() => goTo(step + 1)}
         >
           Continue
         </button>
       )}
 
       {step > 0 && (
-        <button type="button" className={styles.back} onClick={() => setStep(step - 1)}>
+        <button type="button" className={styles.back} onClick={() => goTo(step - 1)}>
           ← Back
         </button>
       )}
