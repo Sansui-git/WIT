@@ -126,6 +126,10 @@
 }
 .ctaCall {
   margin-top: 0.75rem;
+  /* Keep the phone number on one line in the narrow footer column. */
+  white-space: nowrap;
+  padding-inline: 0.75rem;
+  font-size: 1.1rem;
 }
 
 .bottom {
