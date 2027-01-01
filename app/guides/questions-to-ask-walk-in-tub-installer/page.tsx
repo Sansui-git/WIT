@@ -116,7 +116,8 @@ export default function InstallerQuestionsGuidePage() {
       <p>
         <strong>A good answer.</strong> A clear number of days for your
         bathroom, given after they have seen it, and a plain answer about what
-        could make it longer.
+        could make it longer. Most walk-in tub and walk-in shower installs take
+        one to two days.
       </p>
 
       <h3>8. Who does the plumbing and electrical work, and who gets the permits?</h3>

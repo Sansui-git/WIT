@@ -194,7 +194,7 @@ export const towns: Town[] = [
       {
         question: "How long will my bathroom be out of use?",
         answer:
-          "It depends on the bathroom and what is being installed, so we do not give a single number for every home. After the in-home visit we tell you how long your installation should take, before you agree to anything, so you can plan around it.",
+          "Most walk-in tub and walk-in shower installs take one to two days. It depends on the bathroom and what is being installed. After the in-home visit we tell you how long your installation should take, before you agree to anything, so you can plan around it.",
       },
       {
         question: "Does the Home Accessibility Tax Credit apply in St. Albert?",

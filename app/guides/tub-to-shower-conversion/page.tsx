@@ -26,7 +26,8 @@ export default function ConversionGuidePage() {
         </li>
         <li>
           <strong>A written quote.</strong> It covers the whole job, and tells
-          you how long the bathroom should be out of use.
+          you how long the bathroom should be out of use. Most walk-in tub and
+          walk-in shower installs take one to two days.
         </li>
         <li>
           <strong>The old tub comes out,</strong> along with the wall covering

@@ -536,7 +536,7 @@ export const installationSteps: {
     step: 3,
     icon: "hours",
     title: "Scheduling & preparation",
-    text: "Once you decide to go ahead, we schedule your installation and let you know exactly what to expect on the day, including how long it should take.",
+    text: "Once you decide to go ahead, we schedule your installation and let you know what to expect. Most installs take one to two days.",
   },
   {
     step: 4,
@@ -722,7 +722,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "How long does installation take?",
     answer:
-      "Every bathroom is different, so the time can vary. During your consultation we assess your space and tell you how long your installation should take before any work begins, so you can plan around it.",
+      "Most walk-in tub and walk-in shower installs take one to two days. Every bathroom is different, so during your consultation we assess your space and tell you how long your installation should take before any work begins, so you can plan around it.",
   },
   {
     question: "Do I have to wait in the tub while it fills and drains?",
