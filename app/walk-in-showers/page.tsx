@@ -211,7 +211,7 @@ export default function WalkInShowersPage() {
                   its listed examples
                 </li>
                 <li>
-                  <strong>Home Accessibility Tax Credit</strong> — up to {taxCreditMax}
+                  <strong>Home Accessibility Tax Credit</strong> — up to {taxCreditMax}{" "}
                   off your federal tax for renovations that make your home safer
                 </li>
                 <li>
