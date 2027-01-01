@@ -163,7 +163,7 @@ test("without a mail key, only the CRM can accept the lead", async () => {
 });
 
 test("the trap field forwards and emails nothing", async () => {
-  assert.deepEqual(await send({ company: "Bots Inc" }), ok);
+  assert.deepEqual(await send({ leave_blank: "Bots Inc" }), ok);
   assert.deepEqual([crmCalls, emails], [[], []]);
 });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { newSubmissionId, visitValues } from "@/lib/leadOrigin";
 import { consultationConsentWording, phoneLink, phoneDisplay } from "@/lib/site";
@@ -31,6 +31,12 @@ export default function ConsultationForm() {
   const summaryRef = useRef<HTMLDivElement>(null);
   // The same for every send of this form, so that a double-click or a retry is seen as one request.
   const submissionId = useRef<string | null>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // The form is replaced by a short message, so bring the reader to it.
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
   function validate(data: FormData): Errors {
     const next: Errors = {};
@@ -65,7 +71,7 @@ export default function ConsultationForm() {
     const data = new FormData(form);
 
     // Honeypot: if filled, silently succeed (likely a bot).
-    if ((data.get("company") as string)?.length) {
+    if ((data.get("leave_blank") as string)?.length) {
       setStatus("success");
       return;
     }
@@ -102,7 +108,7 @@ export default function ConsultationForm() {
 
   if (status === "success") {
     return (
-      <div className={styles.success} role="status">
+      <div className={styles.success} role="status" tabIndex={-1} ref={successRef}>
         <span className={styles.successIcon} aria-hidden="true">
           <Icon name="check" width={34} height={34} />
         </span>
@@ -290,10 +296,12 @@ export default function ConsultationForm() {
         </div>
       </div>
 
-      {/* Honeypot field — hidden from people, visible to bots */}
+      {/* Honeypot field — hidden from people, visible to bots. Do not name it
+          after anything a browser can fill in (company, website, address):
+          an auto-filled value would silently drop a real request. */}
       <div className={styles.honeypot} aria-hidden="true">
-        <label htmlFor="field-company">Company</label>
-        <input id="field-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="field-leave-blank">Leave this blank</label>
+        <input id="field-leave-blank" name="leave_blank" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className={`${styles.field} ${styles.consent}`}>

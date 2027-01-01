@@ -8,7 +8,7 @@ export const submission = {
   who: "My parent or relative",
   time: "Morning",
   message: "Mom needs a tub with a door.",
-  company: "",
+  leave_blank: "",
   consent: "on",
   submissionId: "3f2b8c1e-5a4d-4e6f-8a9b-0c1d2e3f4a5b",
   pageUrl:

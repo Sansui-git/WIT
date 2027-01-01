@@ -27,7 +27,7 @@ const { consultationConsentWording } = await import("../lib/site.ts");
 const mount = () => (slots = []);
 const render = () => ((next = 0), ConsultationForm());
 const typed = Object.fromEntries(
-  ["name", "phone", "email", "postal", "interest", "who", "time", "message", "company", "consent"].map((k) => [k, submission[k]])
+  ["name", "phone", "email", "postal", "interest", "who", "time", "message", "leave_blank", "consent"].map((k) => [k, submission[k]])
 );
 let sent, answer;
 globalThis.FormData = class extends Map {

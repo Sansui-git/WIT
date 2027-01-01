@@ -175,7 +175,7 @@ export async function POST(request: Request) {
   }
 
   // Honeypot: silently accept bot submissions without processing.
-  if (typeof body.company === "string" && body.company.trim().length > 0) {
+  if (typeof body.leave_blank === "string" && body.leave_blank.trim().length > 0) {
     return NextResponse.json({ ok: true });
   }
 
