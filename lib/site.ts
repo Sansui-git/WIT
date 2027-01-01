@@ -21,9 +21,9 @@ export const siteConfig = {
     "We supply and professionally install walk-in bathtubs and walk-in showers for seniors and people with mobility challenges across Edmonton and surrounding communities.",
 
   // ---- Contact -------------------------------------------------------------
-  phone: "780-499-2779",
+  phone: "587-418-4872",
   // Digits only, used for tel: links.
-  phoneHref: "+17804992779",
+  phoneHref: "+15874184872",
   email: "info@walkinbathexperts.com",
 
   // ---- Location & service area --------------------------------------------
