@@ -2,17 +2,6 @@
   margin-top: 0;
 }
 
-/* Price line inside the tub and shower cards */
-.price {
-  display: inline-block;
-  margin-top: 0.9rem;
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--radius-sm);
-  background: var(--brass-soft);
-  color: var(--ink) !important;
-  font-weight: 600;
-}
-
 /* "See more" links */
 .more {
   display: inline-flex;

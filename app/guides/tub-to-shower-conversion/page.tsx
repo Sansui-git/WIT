@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { showerPriceLabel } from "@/lib/site";
 import { getGuide } from "@/lib/guides";
 import GuideLayout from "@/components/GuideLayout";
 
@@ -82,8 +81,8 @@ export default function ConversionGuidePage() {
         <li>The wall finish, the glass, and the features you choose</li>
       </ul>
       <p>
-        Our walk-in showers and conversions are {showerPriceLabel}. Your own
-        price comes in writing after we have seen the room.
+        Your own price comes in writing after we have seen the room, at a free
+        in-home visit.
       </p>
 
       <h2>When to keep a tub</h2>

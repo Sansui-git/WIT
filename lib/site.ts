@@ -86,23 +86,15 @@ export const emailLink = `mailto:${siteConfig.email}`;
 
 // ---------------------------------------------------------------------------
 //  PRICING
-//  One honest anchor number. Update here when your pricing changes.
+//  No dollar amounts for tubs or showers anywhere on the site (owner's decision,
+//  January 2027). Customers get their price from a written quote, and soon from
+//  the quote generator. What government programs pay is not a price and stays.
 // ---------------------------------------------------------------------------
 export const pricing = {
-  startingPrice: "$15,800",
   note: "Complete, professionally installed projects — tub, installation, and cleanup included. Your written quote depends on the tub you choose, the options you add, and your bathroom.",
-  // Walk-in showers & tub-to-shower conversions. Leave "" until you have a
-  // real number: the site then says "priced after a free in-home visit".
-  // When you have one, set it like the tub price, e.g. "$X,XXX".
-  showerStartingPrice: "",
   showerNote:
     "Complete, professionally installed shower projects — removal of your old tub or shower, the new shower, safety features, and cleanup. Your written quote depends on the size of the space, the entry you choose, and the work your bathroom needs.",
 };
-
-/** The shower price as a short phrase, e.g. "from $X,XXX", or a fallback. */
-export const showerPriceLabel = pricing.showerStartingPrice
-  ? `from ${pricing.showerStartingPrice}`
-  : "priced after a free in-home visit";
 
 // ---------------------------------------------------------------------------
 //  IMAGES
@@ -745,13 +737,12 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "How much does a walk-in bathtub cost?",
     answer:
-      "Complete, professionally installed projects start from $15,800. Your final price depends on the tub you choose, the options you add, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation.",
+      "Your price depends on the tub you choose, the options you add, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation.",
   },
   {
     question: "How much does a walk-in shower or tub-to-shower conversion cost?",
-    answer: pricing.showerStartingPrice
-      ? `Complete, professionally installed shower projects start from ${pricing.showerStartingPrice}. Your final price depends on the size of the space, the entry you choose, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation.`
-      : "Every shower project depends on the size of the space, the type of entry you choose, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation. The same funding programs that help with walk-in tubs may help with a walk-in shower too.",
+    answer:
+      "Every shower project depends on the size of the space, the type of entry you choose, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation. The same funding programs that help with walk-in tubs may help with a walk-in shower too.",
   },
   {
     question: "Are there financing options?",

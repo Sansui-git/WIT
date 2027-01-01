@@ -5,7 +5,6 @@ import {
   showerProducts,
   showerFeatures,
   pricing,
-  showerPriceLabel,
   taxCreditMax,
   siteImages,
   phoneLink,
@@ -203,10 +202,6 @@ export default function WalkInShowersPage() {
               </ul>
             </div>
             <div className={`card card--accent ${styles.fundCard}`}>
-              <p className={styles.priceLine}>
-                <strong>Walk-in showers &amp; conversions:</strong>{" "}
-                {showerPriceLabel}
-              </p>
               <h3>Alberta funding may lower the cost</h3>
               <ul className="checklist mt-1">
                 <li>

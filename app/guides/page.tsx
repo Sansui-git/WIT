@@ -12,7 +12,7 @@ import styles from "@/components/GuideLayout.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "Guides: Walk-In Tubs, Costs & Bathroom Safety",
   description:
-    "Plain-language guides for seniors and families: what a walk-in tub costs, whether one is worth it, and a checklist for a safer bathroom.",
+    "Plain-language guides for seniors and families: what changes the price of a walk-in tub, whether one is worth it, and a checklist for a safer bathroom.",
   path: "/guides",
 });
 

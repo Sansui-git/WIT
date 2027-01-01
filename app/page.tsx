@@ -5,7 +5,6 @@ import {
   serviceAreas,
   faqs,
   pricing,
-  showerPriceLabel,
   taxCreditMax,
   siteImages,
   phoneLink,
@@ -459,20 +458,13 @@ export default function HomePage() {
               </div>
             </div>
             <div className={styles.priceCard}>
-              <p className={styles.priceLabel}>Complete installed walk-in tubs</p>
-              <p className={styles.priceValue}>
-                <span className={styles.priceFrom}>starting from</span>
-                {pricing.startingPrice}
+              <p className={styles.priceLabel}>Your price, in writing</p>
+              <p className={styles.priceText}>
+                Every bathroom is different. We measure yours at a free in-home
+                visit, then give you one clear price for the whole job.
               </p>
-              <p className={styles.priceShower}>
-                <Icon name="walk-in-shower" width={22} height={22} aria-hidden="true" />
-                <span>
-                  Walk-in showers &amp; conversions:{" "}
-                  <Link href="/walk-in-showers">{showerPriceLabel}</Link>
-                </span>
-              </p>
-              <Link href="/financing" className="btn btn--primary btn--block">
-                Ask About Financing
+              <Link href="/request-a-consultation" className="btn btn--primary btn--block">
+                Book a Free Visit
               </Link>
               <a href={phoneLink} className={`btn btn--outline btn--block ${styles.priceCall}`}>
                 <Icon name="phone" width={20} height={20} />

@@ -5,8 +5,6 @@ import {
   financingPoints,
   fundingPrograms,
   fundingCheckedDate,
-  pricing,
-  showerPriceLabel,
   phoneLink,
   phoneDisplay,
 } from "@/lib/site";
@@ -129,17 +127,11 @@ export default function FinancingPage() {
           </div>
           <div className="prose">
             <p>
-              Complete, professionally installed walk-in tub projects start
-              from <strong>{pricing.startingPrice}</strong>. Because every
-              bathroom and every tub is different, your final price depends on
-              the model you choose, the options you add, and the work your
-              bathroom needs.
-            </p>
-            <p>
-              Walk-in showers and tub-to-shower conversions are{" "}
-              <strong>{showerPriceLabel}</strong>. The size of the space, the
-              type of entry, and the work your bathroom needs all make a
-              difference.
+              Every bathroom is different, so every price is too. For a walk-in
+              tub, it depends on the model you choose, the options you add, and
+              the work your bathroom needs. For a walk-in shower or a
+              tub-to-shower conversion, it depends on the size of the space, the
+              type of entry, and the work your bathroom needs.
             </p>
             <p>
               After a free in-home consultation, we give you a clear, written

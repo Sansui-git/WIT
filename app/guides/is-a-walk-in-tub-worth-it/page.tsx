@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { pricing, tubChoosers, showerChoosers } from "@/lib/site";
+import { tubChoosers, showerChoosers } from "@/lib/site";
 import { getGuide } from "@/lib/guides";
 import GuideLayout from "@/components/GuideLayout";
 
@@ -59,8 +59,8 @@ export default function WorthItGuidePage() {
           warm water, and that should be checked before you buy.
         </li>
         <li>
-          <strong>It costs more than a shower.</strong> Our installed walk-in
-          tub projects start from {pricing.startingPrice}.
+          <strong>It costs more than a shower.</strong> The tub itself
+          costs more, and there is more plumbing to do.
         </li>
         <li>
           <strong>You still need to step in and sit down.</strong> The step is

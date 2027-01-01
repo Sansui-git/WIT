@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import {
   siteConfig,
-  pricing,
   fundingCheckedDate,
   phoneLink,
   phoneDisplay,
@@ -51,10 +50,6 @@ export default function TownPage({ params }: TownPageProps) {
   if (!town) notFound();
 
   const localWork = projectsInTown(town.name).slice(0, 3);
-
-  const showerPriceText = pricing.showerStartingPrice
-    ? `Installed from ${pricing.showerStartingPrice}`
-    : "Price given after a free in-home visit";
 
   const crumbs = [
     { label: "Home", href: "/" },
@@ -127,9 +122,6 @@ export default function TownPage({ params }: TownPageProps) {
                 A watertight door, a low step in, and a built-in seat, so you
                 can enjoy a warm soak without climbing over a tub wall.
               </p>
-              <p className={styles.price}>
-                Installed from {pricing.startingPrice}
-              </p>
               <Link href="/walk-in-bathtubs" className={styles.more}>
                 See walk-in tubs
                 <Icon name="arrow-right" width={18} height={18} />
@@ -143,9 +135,6 @@ export default function TownPage({ params }: TownPageProps) {
               <p>
                 A low or level entry with a seat, grab bars, and a handheld
                 shower. Often built where your bathtub is now.
-              </p>
-              <p className={styles.price}>
-                {showerPriceText}
               </p>
               <Link href="/walk-in-showers" className={styles.more}>
                 See walk-in showers

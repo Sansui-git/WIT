@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { pricing, fundingCheckedDate } from "@/lib/site";
+import { fundingCheckedDate } from "@/lib/site";
 import { getGuide } from "@/lib/guides";
 import GuideLayout from "@/components/GuideLayout";
 
@@ -58,10 +58,9 @@ export default function TubOrCutOutGuidePage() {
       </p>
       <h3>The cost</h3>
       <p>
-        A cut-out costs much less. Our complete walk-in tub projects start
-        from {pricing.startingPrice}, installed. Our{" "}
+        A cut-out costs much less. Our{" "}
         <Link href="/guides/walk-in-tub-cost-edmonton">cost guide</Link>{" "}
-        explains what moves that price.
+        explains what changes the price of a walk-in tub.
       </p>
       <h3>Help paying for it</h3>
       <p>

@@ -67,13 +67,6 @@
 .fundCard h3 {
   font-size: var(--fs-h4);
 }
-.priceLine {
-  padding: 0.85rem 1rem;
-  margin-bottom: 1.25rem;
-  border-radius: var(--radius-sm);
-  background: var(--brass-soft);
-  color: var(--ink);
-}
 .fundNote {
   font-size: var(--fs-sm);
 }

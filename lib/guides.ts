@@ -27,11 +27,11 @@ export interface Guide {
 export const guides: Guide[] = [
   {
     slug: "walk-in-tub-cost-edmonton",
-    title: "How Much Does a Walk-In Tub Cost in Edmonton?",
+    title: "Walk-In Tub Cost in Edmonton: What Changes the Price",
     description:
-      "What a walk-in tub costs installed in the Edmonton area, what changes the price, and the Alberta and federal programs that can help you pay for it.",
+      "What decides the price of a walk-in tub in the Edmonton area, what a full quote should cover, and the Alberta and federal programs that can help you pay for it.",
     published: "2026-12-27",
-    updated: "2026-12-27",
+    updated: "2027-01-01",
   },
   {
     slug: "is-a-walk-in-tub-worth-it",

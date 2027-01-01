@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { showerPriceLabel } from "@/lib/site";
 import { getGuide } from "@/lib/guides";
 import GuideLayout from "@/components/GuideLayout";
 
@@ -60,8 +59,7 @@ export default function ShowerEntryGuidePage() {
       <h3>The cost</h3>
       <p>
         Curbless usually costs more, because of the extra work on the floor.
-        Our walk-in showers are {showerPriceLabel}, and your own price comes
-        in writing.
+        Your own price comes in writing after a free in-home visit.
       </p>
 
       <h2>A curbless shower may suit you if</h2>

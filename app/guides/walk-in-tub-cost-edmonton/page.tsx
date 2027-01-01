@@ -2,8 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import {
-  pricing,
-  showerPriceLabel,
   fundingPrograms,
   fundingCheckedDate,
   phoneLink,
@@ -24,14 +22,13 @@ export default function CostGuidePage() {
   return (
     <GuideLayout
       guide={guide}
-      intro={`The short answer: our complete, professionally installed walk-in tub projects start from ${pricing.startingPrice}. Here is what that covers, what moves the price, and the programs that can help you pay for it.`}
+      intro="What you pay depends on the tub, the options you add, and your bathroom. Here is what a full quote should cover, what moves the price, and the programs that can help you pay for it."
     >
       <h2>What the price covers</h2>
       <p>
-        Our walk-in tub projects start from{" "}
-        <strong>{pricing.startingPrice}, installed</strong>. That is a complete
-        project: the tub, the installation, and the cleanup. Walk-in showers
-        and tub-to-shower conversions are {showerPriceLabel}.
+        Our quotes are for a complete project: the tub, the installation, and
+        the cleanup. You see one price for the whole job, in writing, before
+        any work starts.
       </p>
       <p>
         Your own price depends on the tub you choose, the options you add, and

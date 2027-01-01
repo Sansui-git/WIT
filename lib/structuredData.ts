@@ -1,4 +1,4 @@
-import { siteConfig, serviceAreas, faqs, pricing } from "./site";
+import { siteConfig, serviceAreas, faqs } from "./site";
 import type { Town } from "./towns";
 import type { Guide } from "./guides";
 import type { Project } from "./projects";
@@ -21,7 +21,6 @@ export function localBusinessSchema() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/images/logo.png`,
     image: [`${siteConfig.url}/og-image.jpg`, `${siteConfig.url}/images/hero.jpg`],
-    priceRange: `From ${pricing.startingPrice}`,
     currenciesAccepted: "CAD",
     telephone: siteConfig.phoneHref,
     email: siteConfig.email,
