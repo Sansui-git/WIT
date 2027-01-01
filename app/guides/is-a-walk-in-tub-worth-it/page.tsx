@@ -51,7 +51,7 @@ export default function WorthItGuidePage() {
           <strong>You wait inside while it fills and drains.</strong> The door
           has to be closed before the water goes in, and the water has to be
           gone before it opens. Fast-fill and fast-drain designs shorten the
-          wait, and an optional heated seat keeps you warm, but the wait is real.
+          wait, and an optional heated seat keeps you warm.
         </li>
         <li>
           <strong>It uses more hot water.</strong> A walk-in tub is deeper
@@ -103,7 +103,7 @@ export default function WorthItGuidePage() {
 
       <h2>Before you buy from anyone</h2>
       <ul>
-        <li>Sit in one if you can, or at least see the seat height and the step in person or in photos of a real installation.</li>
+        <li>Ask for the seat height and the step height, then compare them with a chair and a step you already use comfortably at home.</li>
         <li>Ask how long that model takes to fill and drain.</li>
         <li>Have your hot water tank checked against the size of the tub.</li>
         <li>Get the full installed price in writing, including removing the old tub.</li>
