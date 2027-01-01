@@ -28,9 +28,9 @@ import { siteConfig } from "@/lib/site";
  *        "onboarding@resend.dev" only delivers to the email address that owns
  *        the Resend account. That's fine for a first test.
  *
- *  If RESEND_API_KEY is not set, the endpoint still accepts submissions and
- *  logs them to the server (so nothing is lost), and returns success — this
- *  keeps the form working before email is configured.
+ *  If RESEND_API_KEY is not set on the live site, the endpoint returns an error
+ *  so the visitor is told to call: a "thank you" would lose the request. On a
+ *  preview or a local copy it logs the request and returns success.
  * ---------------------------------------------------------------------------
  */
 
@@ -50,6 +50,13 @@ const LEAD_TO_EMAIL = process.env.LEAD_TO_EMAIL || siteConfig.email;
 const LEAD_FROM_EMAIL =
   process.env.LEAD_FROM_EMAIL ||
   `${siteConfig.companyName} <onboarding@resend.dev>`;
+
+/** One tidy line of text, cut to a sensible length. */
+function line(value: unknown, max = 200): string {
+  return typeof value === "string"
+    ? value.replace(/\s+/g, " ").trim().slice(0, max)
+    : "";
+}
 
 function isEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -114,8 +121,10 @@ function buildEmail(lead: Lead): { subject: string; text: string; html: string }
 }
 
 async function deliverLead(lead: Lead): Promise<void> {
-  // No key configured yet: log so the lead isn't lost, and succeed.
   if (!RESEND_API_KEY) {
+    if (process.env.VERCEL_ENV === "production") {
+      throw new Error("RESEND_API_KEY is not set on the live site");
+    }
     console.info(
       `[consultation-request] RESEND_API_KEY not set — logging lead for ${siteConfig.companyName}:`,
       JSON.stringify(lead)
@@ -145,6 +154,7 @@ export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
     body = await request.json();
+    if (!body || typeof body !== "object") throw new Error("not an object");
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
@@ -154,10 +164,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-  const phone = typeof body.phone === "string" ? body.phone.trim() : "";
-  const email = typeof body.email === "string" ? body.email.trim() : "";
-  const postal = typeof body.postal === "string" ? body.postal.trim() : "";
+  const name = line(body.name);
+  const phone = line(body.phone);
+  const email = line(body.email);
+  const postal = line(body.postal);
   const consent = body.consent;
 
   const errors: string[] = [];
@@ -181,10 +191,13 @@ export async function POST(request: Request) {
     phone: phone || undefined,
     email: email || undefined,
     postal: postal ? postal.toUpperCase() : undefined,
-    interest: typeof body.interest === "string" ? body.interest : undefined,
-    who: typeof body.who === "string" ? body.who : undefined,
-    time: typeof body.time === "string" ? body.time : undefined,
-    message: typeof body.message === "string" ? body.message.trim() : undefined,
+    interest: line(body.interest) || undefined,
+    who: line(body.who) || undefined,
+    time: line(body.time) || undefined,
+    message:
+      typeof body.message === "string"
+        ? body.message.trim().slice(0, 5000)
+        : undefined,
   };
 
   try {
