@@ -660,7 +660,7 @@ export const fundingPrograms: {
       "A non-refundable federal tax credit for renovations that make a home safer or more accessible for a senior or a person eligible for the disability tax credit — such as a walk-in tub or a walk-in shower that reduces the risk of a fall.",
     points: [
       "Claim up to $20,000 of eligible expenses per year (line 31285 of your return)",
-      `Worth 14% of eligible expenses, up to ${taxCreditMax} off the federal tax you owe (it is not paid out if you owe no tax)`,
+      `Worth 14% of eligible expenses, and can lower the federal tax you owe by up to ${taxCreditMax} (it is not paid out if you owe no tax)`,
       "For people 65+ at the end of the year, or eligible for the disability tax credit",
       "Not reduced by grants. Since 2026, the same expense cannot also be claimed as a medical expense, so ask your tax preparer which one is better for you",
     ],
