@@ -26,7 +26,7 @@ const LEAD_FROM_EMAIL =
 
 const esc = (v: string) =>
   v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const str = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, 200) : "");
+const str = (v: unknown) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, 200) : "");
 
 function table(rows: string[][]) {
   return `<table style="width:100%;border-collapse:collapse">${rows
@@ -41,6 +41,7 @@ export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
     body = await request.json();
+    if (!body || typeof body !== "object") throw new Error("not an object");
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
     ["For", who || "—"],
     ["Best time to call", time || "—"],
     ["Estimate shown", price],
-    ["Sent", `${sentAt} (Mountain Time)`],
+    ["Sent", sentAt],
     ...answerRows,
   ];
   const leadText =
@@ -129,7 +130,18 @@ export async function POST(request: Request) {
     <p style="margin-top:16px">${esc(siteConfig.companyName)}</p>
   </div>`;
 
+  const failed = () =>
+    NextResponse.json(
+      { ok: false, error: `Could not send your quote. Please try again or call ${phoneDisplay}.` },
+      { status: 500 }
+    );
+
   if (!RESEND_API_KEY) {
+    // On the live site a "sent" message here would lose the request.
+    if (process.env.VERCEL_ENV === "production") {
+      console.error("[quote] RESEND_API_KEY is not set on the live site");
+      return failed();
+    }
     console.info("[quote] RESEND_API_KEY not set — quote logged:\n" + leadText);
     return NextResponse.json({ ok: true });
   }
@@ -145,10 +157,7 @@ export async function POST(request: Request) {
   });
   if (lead.error) {
     console.error("[quote] lead email failed:", lead.error, "\n" + leadText);
-    return NextResponse.json(
-      { ok: false, error: `Could not send your quote. Please try again or call ${phoneDisplay}.` },
-      { status: 500 }
-    );
+    return failed();
   }
 
   // The business already has the lead, so a failed customer copy is logged, not shown.
