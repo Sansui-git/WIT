@@ -5,16 +5,17 @@ import {
   showerProducts,
   showerFeatures,
   pricing,
-  showerPriceLabel,
   taxCreditMax,
   siteImages,
   phoneLink,
   phoneDisplay,
 } from "@/lib/site";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import ImageSlot from "@/components/ImageSlot";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
+import RelatedGuides from "@/components/RelatedGuides";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/structuredData";
 import styles from "./showers.module.css";
@@ -22,7 +23,7 @@ import styles from "./showers.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "Walk-In Showers & Tub-to-Shower Conversions",
   description:
-    "Walk-in showers for seniors in Edmonton — tub-to-shower conversions, low-threshold and curbless roll-in showers, with seats, grab bars, and slip-resistant floors. Alberta funding may help.",
+    "Walk-in showers for Edmonton seniors: tub-to-shower conversions and low-threshold or curbless showers with seats, grab bars, and slip-resistant floors.",
   path: "/walk-in-showers",
 });
 
@@ -119,7 +120,7 @@ export default function WalkInShowersPage() {
             {showerProducts.map((p) => (
               <div key={p.name} className="card card--accent">
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={p.icon} />
+                  <Picture name={p.icon} />
                 </span>
                 <h3>{p.name}</h3>
                 <p>{p.summary}</p>
@@ -146,7 +147,7 @@ export default function WalkInShowersPage() {
             {showerFeatures.map((f) => (
               <div key={f.title} className={`card ${styles.feature}`}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={f.icon} />
+                  <Picture name={f.icon} />
                 </span>
                 <div>
                   <h3 className={styles.featureTitle}>{f.title}</h3>
@@ -163,7 +164,7 @@ export default function WalkInShowersPage() {
         <div className="container">
           <div className={styles.chooseCard}>
             <span className={styles.chooseIcon} aria-hidden="true">
-              <Icon name="tub-to-shower" width={44} height={44} />
+              <Picture name="tub-to-shower" />
             </span>
             <div className={styles.chooseCopy}>
               <h2 id="choose-heading">Not sure if a tub or a shower is right?</h2>
@@ -202,10 +203,6 @@ export default function WalkInShowersPage() {
               </ul>
             </div>
             <div className={`card card--accent ${styles.fundCard}`}>
-              <p className={styles.priceLine}>
-                <strong>Walk-in showers &amp; conversions:</strong>{" "}
-                {showerPriceLabel}
-              </p>
               <h3>Alberta funding may lower the cost</h3>
               <ul className="checklist mt-1">
                 <li>
@@ -214,8 +211,9 @@ export default function WalkInShowersPage() {
                   its listed examples
                 </li>
                 <li>
-                  <strong>Home Accessibility Tax Credit</strong> — up to {taxCreditMax}
-                  off your federal tax for renovations that make your home safer
+                  <strong>Home Accessibility Tax Credit</strong> — can lower
+                  your federal tax by up to {taxCreditMax} for renovations that
+                  make your home safer
                 </li>
                 <li>
                   <strong>RAMP</strong> — a grant for some lower-income
@@ -239,6 +237,15 @@ export default function WalkInShowersPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        slugs={[
+          "tub-to-shower-conversion",
+          "curbless-or-low-threshold-shower",
+          "ramp-grant-bathroom-alberta",
+          "bathroom-safety-checklist",
+        ]}
+      />
 
       <ConsultationCTA
         heading="Find out what shower fits your bathroom"

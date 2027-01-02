@@ -175,12 +175,6 @@ export default function PrivacyPage() {
               will revise the &ldquo;last updated&rdquo; date at the top of this
               page.
             </p>
-
-            <p className={styles.disclaimer}>
-              This Privacy Policy is provided for general information and is not
-              legal advice. You may wish to have it reviewed to ensure it meets
-              the requirements that apply to your business.
-            </p>
           </div>
         </div>
       </section>

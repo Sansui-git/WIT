@@ -16,7 +16,7 @@
   --cream-deep: #e9f0fa;   /* alternating section band */
 
   --brass: #f0b429;        /* gold accent (CTA) */
-  --brass-dark: #8a6410;   /* accessible gold for text/links on light */
+  --brass-dark: #846010;   /* accessible gold for text/links on light */
   --brass-soft: #fdf0d2;
 
   /* ---- Text ------------------------------------------------------------ */
@@ -381,18 +381,14 @@ main { flex: 1 0 auto; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
-  background: var(--brass-soft);
-  color: var(--brass-dark);
+  width: 80px;
+  height: 80px;
   margin-bottom: 1rem;
   flex-shrink: 0;
 }
-.icon-badge svg { width: 34px; height: 34px; }
-.section--navy .icon-badge {
-  background: rgba(255, 255, 255, 0.12);
-  color: #edcf9c;
+.icon-badge img { width: 100%; height: 100%; }
+@media (max-width: 560px) {
+  .icon-badge { width: 72px; height: 72px; }
 }
 
 /* ---- Utility ----------------------------------------------------------- */
@@ -408,7 +404,8 @@ main { flex: 1 0 auto; }
 .prose > * + * { margin-top: 1.1rem; }
 .prose h2 { margin-top: 2.5rem; }
 .prose h3 { margin-top: 1.75rem; }
-.prose ul { padding-left: 1.4em; }
+.prose ul,
+.prose ol { padding-left: 1.4em; }
 
 /* Divider */
 .rule {

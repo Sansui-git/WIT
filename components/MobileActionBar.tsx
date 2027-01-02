@@ -15,7 +15,7 @@ export default function MobileActionBar() {
   const onRequestPage = pathname.startsWith("/request-a-consultation");
 
   return (
-    <div className={styles.bar} aria-label="Quick contact">
+    <nav className={styles.bar} aria-label="Quick contact">
       <a href={phoneLink} className={`btn btn--navy ${styles.btn}`}>
         <Icon name="phone" width={22} height={22} />
         Call now
@@ -26,6 +26,6 @@ export default function MobileActionBar() {
           Free consultation
         </Link>
       )}
-    </div>
+    </nav>
   );
 }

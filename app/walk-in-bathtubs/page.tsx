@@ -3,16 +3,18 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { products, benefits, siteImages, phoneLink, phoneDisplay } from "@/lib/site";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import ImageSlot from "@/components/ImageSlot";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
+import RelatedGuides from "@/components/RelatedGuides";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Walk-In Bathtubs",
+  title: "Walk-In Bathtubs in Edmonton",
   description:
-    "Explore walk-in bathtub options for seniors and people with mobility challenges in Edmonton — soaker tubs, hydrotherapy tubs, wide-door models, and replacement-fit designs.",
+    "Walk-in bathtubs for seniors in Edmonton, supplied and installed: soaker tubs, hydrotherapy tubs, wide-door models, and replacement-fit designs.",
   path: "/walk-in-bathtubs",
 });
 
@@ -110,7 +112,7 @@ export default function WalkInBathtubsPage() {
             {products.map((p) => (
               <div key={p.name} className="card card--accent">
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={p.icon} />
+                  <Picture name={p.icon} />
                 </span>
                 <h3>{p.name}</h3>
                 <p>{p.summary}</p>
@@ -154,7 +156,7 @@ export default function WalkInBathtubsPage() {
             {benefits.map((b) => (
               <div key={b.title} className="card">
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={b.icon} />
+                  <Picture name={b.icon} />
                 </span>
                 <h3>{b.title}</h3>
                 <p>{b.text}</p>
@@ -163,6 +165,15 @@ export default function WalkInBathtubsPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        slugs={[
+          "walk-in-tub-cost-edmonton",
+          "is-a-walk-in-tub-worth-it",
+          "will-a-walk-in-tub-fit",
+          "walk-in-tub-or-tub-cut-out",
+        ]}
+      />
 
       <ConsultationCTA />
     </>

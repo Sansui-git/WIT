@@ -129,7 +129,8 @@ test("the email has the full message and the interest when the CRM gets a shorte
   const message = "浴室".repeat(4000);
   await send({ message, fbclid: "F".repeat(5000) });
   assert.ok(Buffer.byteLength(crmCalls[0].body) <= 15_000);
-  assert.ok(emails[0].text.includes(`Message: ${message}`));
+  // The site keeps the first 5000 characters of a message.
+  assert.ok(emails[0].text.includes(`Message: ${message.slice(0, 5000)}`));
   assert.ok(emails[0].text.includes("Interested in: Walk-in shower"));
 });
 

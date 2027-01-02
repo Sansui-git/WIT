@@ -15,7 +15,9 @@ export const metadata: Metadata = {
     default: `${siteConfig.companyName} | Walk-In Bathtubs in Edmonton`,
     template: `%s | ${siteConfig.companyName}`,
   },
-  description: siteConfig.shortDescription,
+  // Under 160 characters, so Google shows all of it.
+  description:
+    "Walk-in bathtubs and walk-in showers, supplied and professionally installed for seniors in Edmonton and nearby communities. Free in-home consultations.",
   applicationName: siteConfig.companyName,
   authors: [{ name: siteConfig.legalName }],
   keywords: [

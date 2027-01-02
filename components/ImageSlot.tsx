@@ -1,5 +1,6 @@
 import Image from "next/image";
-import Icon, { type IconName } from "./Icon";
+import type { IconName } from "./Icon";
+import Picture from "./Picture";
 import styles from "./ImageSlot.module.css";
 
 /**
@@ -53,7 +54,7 @@ export default function ImageSlot({
         <div className={styles.placeholder} role="img" aria-label={alt}>
           <span className={styles.bubbles} aria-hidden="true" />
           <span className={styles.badge} aria-hidden="true">
-            <Icon name={icon} width={64} height={64} strokeWidth={2.4} />
+            <Picture name={icon} />
           </span>
         </div>
       )}

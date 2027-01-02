@@ -5,16 +5,20 @@ import {
   serviceAreas,
   faqs,
   pricing,
-  showerPriceLabel,
   taxCreditMax,
   siteImages,
   phoneLink,
   phoneDisplay,
 } from "@/lib/site";
+import { townHref } from "@/lib/towns";
 import Icon, { type IconName } from "@/components/Icon";
+import Picture from "@/components/Picture";
 import ImageSlot from "@/components/ImageSlot";
 import FaqAccordion from "@/components/FaqAccordion";
 import ConsultationForm from "@/components/ConsultationForm";
+import GoogleRating from "@/components/GoogleRating";
+import ProjectCard from "@/components/ProjectCard";
+import { sortedProjects } from "@/lib/projects";
 import styles from "./home.module.css";
 
 /* Hero trust strip — factual only */
@@ -112,6 +116,9 @@ const promises: { icon: IconName; title: string; text: string }[] = [
   },
 ];
 
+/* Finished jobs. Empty until the first real job is added in lib/projects.ts. */
+const recentWork = sortedProjects().slice(0, 3);
+
 export default function HomePage() {
   return (
     <>
@@ -154,7 +161,7 @@ export default function HomePage() {
             {heroTrust.map((t) => (
               <li key={t.label}>
                 <span className={styles.trustIcon} aria-hidden="true">
-                  <Icon name={t.icon} width={30} height={30} />
+                  <Picture name={t.icon} />
                 </span>
                 <span>{t.label}</span>
               </li>
@@ -184,7 +191,7 @@ export default function HomePage() {
               {saferFeatures.map((f) => (
                 <div key={f.title} className={`card ${styles.saferCard}`}>
                   <span className="icon-badge" aria-hidden="true">
-                    <Icon name={f.icon} />
+                    <Picture name={f.icon} />
                   </span>
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
@@ -226,7 +233,7 @@ export default function HomePage() {
             ].map((o) => (
               <Link key={o.href} href={o.href} className={`card card--accent ${styles.optionCard}`}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={o.icon} />
+                  <Picture name={o.icon} />
                 </span>
                 <h3>{o.title}</h3>
                 <p>{o.text}</p>
@@ -265,7 +272,7 @@ export default function HomePage() {
                 <div className={styles.audienceBody}>
                   {siteImages[a.imgKey] && (
                     <span className={styles.audienceIcon} aria-hidden="true">
-                      <Icon name={a.icon} width={22} height={22} />
+                      <Picture name={a.icon} />
                     </span>
                   )}
                   <h3>{a.title}</h3>
@@ -374,6 +381,28 @@ export default function HomePage() {
       </section>
       )}
 
+      {/* ---- Recent work (appears once jobs are added) ----------------------- */}
+      {recentWork.length > 0 && (
+        <section className="section section--sand" aria-labelledby="work-heading">
+          <div className="container">
+            <div className="section-head section-head--center">
+              <h2 id="work-heading">Recent work in homes near you</h2>
+              <div className="rule" />
+            </div>
+            <div className="grid grid--3">
+              {recentWork.map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+            <div className="text-center mt-3">
+              <Link href="/our-work" className="btn btn--outline">
+                See all our work
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ---- Our promise --------------------------------------------------- */}
       <section className="section section--cream" aria-labelledby="promise-heading">
         <div className="container">
@@ -389,12 +418,15 @@ export default function HomePage() {
             {promises.map((p) => (
               <div key={p.title} className={`card ${styles.promiseCard}`}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={p.icon} />
+                  <Picture name={p.icon} />
                 </span>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-3">
+            <GoogleRating />
           </div>
         </div>
       </section>
@@ -414,7 +446,7 @@ export default function HomePage() {
               </ul>
               <div className={styles.fundingNote}>
                 <span className={styles.fundingIcon} aria-hidden="true">
-                  <Icon name="government-funding" width={30} height={30} />
+                  <Picture name="government-funding" />
                 </span>
                 <p>
                   <strong>Alberta seniors can get help paying.</strong> The
@@ -427,20 +459,13 @@ export default function HomePage() {
               </div>
             </div>
             <div className={styles.priceCard}>
-              <p className={styles.priceLabel}>Complete installed walk-in tubs</p>
-              <p className={styles.priceValue}>
-                <span className={styles.priceFrom}>starting from</span>
-                {pricing.startingPrice}
+              <p className={styles.priceLabel}>Your price, in writing</p>
+              <p className={styles.priceText}>
+                Every bathroom is different. We measure yours at a free in-home
+                visit, then give you one clear price for the whole job.
               </p>
-              <p className={styles.priceShower}>
-                <Icon name="walk-in-shower" width={22} height={22} aria-hidden="true" />
-                <span>
-                  Walk-in showers &amp; conversions:{" "}
-                  <Link href="/walk-in-showers">{showerPriceLabel}</Link>
-                </span>
-              </p>
-              <Link href="/financing" className="btn btn--primary btn--block">
-                Ask About Financing
+              <Link href="/request-a-consultation" className="btn btn--primary btn--block">
+                Book a Free Visit
               </Link>
               <a href={phoneLink} className={`btn btn--outline btn--block ${styles.priceCall}`}>
                 <Icon name="phone" width={20} height={20} />
@@ -470,12 +495,15 @@ export default function HomePage() {
               </div>
             </div>
             <ul className={styles.areaChips} aria-label="Communities we serve">
-              {serviceAreas.slice(0, 12).map((area) => (
-                <li key={area}>
-                  <Icon name="location" width={18} height={18} aria-hidden="true" />
-                  {area}
-                </li>
-              ))}
+              {serviceAreas.slice(0, 12).map((area) => {
+                const href = townHref(area);
+                return (
+                  <li key={area}>
+                    <Icon name="location" width={18} height={18} aria-hidden="true" />
+                    {href ? <Link href={href}>{area}</Link> : area}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

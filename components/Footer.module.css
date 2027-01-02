@@ -105,6 +105,14 @@
   color: var(--on-dark-soft);
   font-size: 0.98rem;
 }
+.areas a {
+  color: var(--on-dark-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.areas a:hover {
+  color: #fff;
+}
 .areasLink {
   display: inline-block;
   margin-top: 1rem;
@@ -118,6 +126,10 @@
 }
 .ctaCall {
   margin-top: 0.75rem;
+  /* Keep the phone number on one line in the narrow footer column. */
+  white-space: nowrap;
+  padding-inline: 0.75rem;
+  font-size: 1.1rem;
 }
 
 .bottom {

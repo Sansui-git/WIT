@@ -26,11 +26,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
-  border-radius: 20px;
-  background: var(--cream);
-  color: var(--navy);
+  width: 92px;
+  height: 92px;
 }
 .chooseCopy h2 {
   font-size: var(--fs-h3);
@@ -66,13 +63,6 @@
 /* ---- Pricing & funding ------------------------------------------------- */
 .fundCard h3 {
   font-size: var(--fs-h4);
-}
-.priceLine {
-  padding: 0.85rem 1rem;
-  margin-bottom: 1.25rem;
-  border-radius: var(--radius-sm);
-  background: var(--brass-soft);
-  color: var(--ink);
 }
 .fundNote {
   font-size: var(--fs-sm);

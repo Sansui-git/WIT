@@ -9,6 +9,7 @@
  */
 
 import type { IconName } from "@/components/Icon";
+import { hasProjects } from "./projects";
 
 export const siteConfig = {
   // ---- Business identity ---------------------------------------------------
@@ -38,6 +39,30 @@ export const siteConfig = {
   // Live domain (used for SEO, sitemap, canonical URLs, and structured data).
   url: "https://www.walkinbathexperts.com",
 
+  // ---- Google ------------------------------------------------------------
+  // Our Google Business Profile. The rating and review count are typed in by
+  // hand: when they change on Google, update them here, with the month.
+  google: {
+    profileUrl: "https://g.page/r/CaTxxQaXwXH9EBM",
+    reviewUrl: "https://g.page/r/CaTxxQaXwXH9EBM/review",
+    rating: "4.9",
+    reviewCount: 33,
+    checked: "December 2026",
+  },
+  // Our Facebook page (company name).
+  facebookUrl: "https://www.facebook.com/SeniorSafetySolutionsInc",
+  // Our pages on other listing sites. Paste the full address once each listing
+  // is live; empty ones are left out. They go into the site's structured data so
+  // Google and the AI searches can tell that every listing is the same company.
+  listings: {
+    bbb: "",
+    homestars: "",
+    yelp: "",
+    yellowPages: "",
+    houzz: "",
+    youtube: "",
+  },
+
   // Business hours (used in structured data). Adjust to your real hours.
   hours: [
     { days: "Monday – Friday", time: "8:00 AM – 6:00 PM" },
@@ -61,23 +86,15 @@ export const emailLink = `mailto:${siteConfig.email}`;
 
 // ---------------------------------------------------------------------------
 //  PRICING
-//  One honest anchor number. Update here when your pricing changes.
+//  No dollar amounts for tubs or showers anywhere on the site (owner's decision,
+//  January 2027). Customers get their price from a written quote, and soon from
+//  the quote generator. What government programs pay is not a price and stays.
 // ---------------------------------------------------------------------------
 export const pricing = {
-  startingPrice: "$15,800",
   note: "Complete, professionally installed projects — tub, installation, and cleanup included. Your written quote depends on the tub you choose, the options you add, and your bathroom.",
-  // Walk-in showers & tub-to-shower conversions. Leave "" until you have a
-  // real number: the site then says "priced after a free in-home visit".
-  // When you have one, set it like the tub price, e.g. "$X,XXX".
-  showerStartingPrice: "",
   showerNote:
     "Complete, professionally installed shower projects — removal of your old tub or shower, the new shower, safety features, and cleanup. Your written quote depends on the size of the space, the entry you choose, and the work your bathroom needs.",
 };
-
-/** The shower price as a short phrase, e.g. "from $X,XXX", or a fallback. */
-export const showerPriceLabel = pricing.showerStartingPrice
-  ? `from ${pricing.showerStartingPrice}`
-  : "priced after a free in-home visit";
 
 // ---------------------------------------------------------------------------
 //  IMAGES
@@ -133,6 +150,9 @@ export const primaryNav: NavItem[] = [
 /** Pages linked from the footer and sitemap but not the header. */
 export const secondaryPages: NavItem[] = [
   { label: "Tub or Shower? Guide", href: "/tub-or-shower" },
+  { label: "Guides", href: "/guides" },
+  // Appears by itself once the first real job is added in lib/projects.ts.
+  ...(hasProjects ? [{ label: "Our Work", href: "/our-work" }] : []),
 ];
 
 export const footerNav: NavItem[] = [
@@ -386,7 +406,7 @@ export const tubVsShower: { topic: string; tub: string; shower: string }[] = [
   },
   {
     topic: "Time",
-    tub: "You sit inside while the tub fills and drains.",
+    tub: "You sit inside while the tub fills and drains. Most of our tubs drain in under 90 seconds; fill time depends on your home's water pressure.",
     shower: "Water on and off in seconds — no waiting.",
   },
   {
@@ -462,7 +482,7 @@ export const features: { title: string; text: string; icon: IconName }[] = [
   {
     title: "Fast-fill and fast-drain",
     icon: "quick-drain",
-    text: "Designed to fill and drain efficiently so you spend less time waiting in the tub.",
+    text: "Most of our tubs drain in under 90 seconds. Fill time varies with the water pressure in your home.",
   },
   {
     title: "Handheld shower",
@@ -516,7 +536,7 @@ export const installationSteps: {
     step: 3,
     icon: "hours",
     title: "Scheduling & preparation",
-    text: "Once you decide to go ahead, we schedule your installation and let you know exactly what to expect on the day, including how long it should take.",
+    text: "Once you decide to go ahead, we schedule your installation and let you know what to expect. Most installs take one to two days.",
   },
   {
     step: 4,
@@ -547,8 +567,9 @@ export const serviceAreas: string[] = [
   "St. Albert",
   "Sherwood Park",
   "Spruce Grove",
-  "Stony Plain",
   "Leduc",
+  "Camrose",
+  "Stony Plain",
   "Beaumont",
   "Fort Saskatchewan",
   "Devon",
@@ -597,7 +618,7 @@ export const fundingCheckedDate = "December 2026";
 
 /**
  * Most the federal Home Accessibility Tax Credit can be worth for one tax year:
- * $20,000 of costs times the lowest federal tax rate (14% for 2026). The rate
+ * $20,000 of costs times the lowest federal tax rate (14% since 2026). The rate
  * has changed before (it was 15% up to 2024), so check it every January.
  */
 export const taxCreditMax = "$2,800";
@@ -610,6 +631,8 @@ export const fundingPrograms: {
   summary: string;
   points: string[];
   url: string;
+  /** Our own plain-language guide (slug in lib/guides.ts). */
+  guide: string;
 }[] = [
   {
     name: "Seniors Home Adaptation and Repair Program",
@@ -626,6 +649,7 @@ export const fundingPrograms: {
       "You need to keep at least 25% equity in your home",
     ],
     url: "https://www.alberta.ca/seniors-home-adaptation-repair-program",
+    guide: "sharp-loan-walk-in-tub-alberta",
   },
   {
     name: "Home Accessibility Tax Credit",
@@ -636,11 +660,12 @@ export const fundingPrograms: {
       "A non-refundable federal tax credit for renovations that make a home safer or more accessible for a senior or a person eligible for the disability tax credit — such as a walk-in tub or a walk-in shower that reduces the risk of a fall.",
     points: [
       "Claim up to $20,000 of eligible expenses per year (line 31285 of your return)",
-      `Worth 14% of eligible expenses for 2026, up to ${taxCreditMax} off the federal tax you owe (it is not paid out if you owe no tax)`,
+      `Worth 14% of eligible expenses, and can lower the federal tax you owe by up to ${taxCreditMax} (it is not paid out if you owe no tax)`,
       "For people 65+ at the end of the year, or eligible for the disability tax credit",
       "Not reduced by grants. Since 2026, the same expense cannot also be claimed as a medical expense, so ask your tax preparer which one is better for you",
     ],
     url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html",
+    guide: "home-accessibility-tax-credit",
   },
   {
     name: "Residential Access Modification Program",
@@ -652,10 +677,11 @@ export const fundingPrograms: {
     points: [
       "Grants of up to $12,000 per year, and up to $24,000 within 10 years",
       "Income limits apply (for example, $36,900 for a single adult)",
-      "Covers permanent changes that help you get into and move around your home — bathroom eligibility is decided case by case",
+      "The guidelines list walk-in and wheel-in showers, grab bars and tub cut-outs (up to $1,000) by name. Walk-in tubs are not on the list, so ask RAMP first",
       "Two contractor quotes are required — we are happy to provide one",
     ],
     url: "https://www.alberta.ca/residential-access-modification-program",
+    guide: "ramp-grant-bathroom-alberta",
   },
 ];
 
@@ -702,12 +728,12 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "How long does installation take?",
     answer:
-      "Every bathroom is different, so the time can vary. During your consultation we assess your space and tell you how long your installation should take before any work begins, so you can plan around it.",
+      "Most walk-in tub and walk-in shower installs take one to two days. Every bathroom is different, so during your consultation we assess your space and tell you how long your installation should take before any work begins, so you can plan around it.",
   },
   {
     question: "Do I have to wait in the tub while it fills and drains?",
     answer:
-      "Because the door seals watertight, you sit inside while the tub fills and drains. Many models are designed for faster filling and draining to reduce the wait, and options such as a handheld shower can make the experience more comfortable.",
+      "Because the door seals watertight, you sit inside while the tub fills and drains. Most of our tubs drain in under 90 seconds. Fill time varies with the water pressure in your home. Options such as a handheld shower can make the experience more comfortable.",
   },
   {
     question: "Is the water kept warm?",
@@ -717,13 +743,12 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "How much does a walk-in bathtub cost?",
     answer:
-      "Complete, professionally installed projects start from $15,800. Your final price depends on the tub you choose, the options you add, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation.",
+      "Your price depends on the tub you choose, the options you add, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation.",
   },
   {
     question: "How much does a walk-in shower or tub-to-shower conversion cost?",
-    answer: pricing.showerStartingPrice
-      ? `Complete, professionally installed shower projects start from ${pricing.showerStartingPrice}. Your final price depends on the size of the space, the entry you choose, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation.`
-      : "Every shower project depends on the size of the space, the type of entry you choose, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation. The same funding programs that help with walk-in tubs may help with a walk-in shower too.",
+    answer:
+      "Every shower project depends on the size of the space, the type of entry you choose, and the work your bathroom needs, so we give you a clear, written quote after a free in-home consultation — with no obligation. The same funding programs that help with walk-in tubs may help with a walk-in shower too.",
   },
   {
     question: "Are there financing options?",

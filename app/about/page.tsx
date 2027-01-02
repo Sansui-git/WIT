@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig, phoneLink, phoneDisplay, emailLink } from "@/lib/site";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import PageHero from "@/components/PageHero";
 import TrustBar from "@/components/TrustBar";
 import ConsultationCTA from "@/components/ConsultationCTA";
@@ -11,7 +12,7 @@ import { breadcrumbSchema } from "@/lib/structuredData";
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
-    "Edmonton Walk-In Bath Experts, operated by Senior Safety Solutions Inc., supplies and installs walk-in bathtubs and walk-in showers for seniors and people with mobility challenges across the Edmonton area.",
+    "A local Alberta company, operated by Senior Safety Solutions Inc., that supplies and installs walk-in bathtubs and walk-in showers across the Edmonton area.",
   path: "/about",
 });
 
@@ -81,7 +82,7 @@ export default function AboutPage() {
           <div className="grid grid--3">
             <div className="card">
               <span className="icon-badge" aria-hidden="true">
-                <Icon name="caregiver" />
+                <Picture name="caregiver" />
               </span>
               <h3>People first</h3>
               <p>
@@ -91,7 +92,7 @@ export default function AboutPage() {
             </div>
             <div className="card">
               <span className="icon-badge" aria-hidden="true">
-                <Icon name="no-pressure" />
+                <Picture name="no-pressure" />
               </span>
               <h3>Clear and honest</h3>
               <p>
@@ -101,7 +102,7 @@ export default function AboutPage() {
             </div>
             <div className="card">
               <span className="icon-badge" aria-hidden="true">
-                <Icon name="lifetime-warranty" />
+                <Picture name="lifetime-warranty" />
               </span>
               <h3>Quality that lasts</h3>
               <p>

@@ -43,7 +43,7 @@
   color: var(--navy);
   box-shadow: 0 10px 30px rgba(18, 41, 94, 0.14);
 }
-.badge svg {
-  width: 56%;
-  height: 56%;
+.badge img {
+  width: 74%;
+  height: 74%;
 }

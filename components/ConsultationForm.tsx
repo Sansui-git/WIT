@@ -53,7 +53,7 @@ export default function ConsultationForm() {
       next.phone = "Please enter a phone number we can reach you at.";
     }
     // Email is optional: many of our customers prefer a phone call.
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email && !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)) {
       next.email = "Please enter a valid email address.";
     }
     if (postal && !/^[A-Za-z]\d[A-Za-z]\s?\d[A-Za-z]\d$/.test(postal)) {

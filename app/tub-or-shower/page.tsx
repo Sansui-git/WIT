@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { tubVsShower, tubChoosers, showerChoosers } from "@/lib/site";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
+import RelatedGuides from "@/components/RelatedGuides";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/structuredData";
 import styles from "./compare.module.css";
@@ -12,7 +14,7 @@ import styles from "./compare.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "Walk-In Tub or Walk-In Shower? How to Choose",
   description:
-    "Walk-in tub or walk-in shower? A plain-language comparison for Edmonton seniors and families — getting in, bathing, walkers and wheelchairs, caregiver help, and space.",
+    "Walk-in tub or walk-in shower? A plain comparison for Edmonton seniors and families: getting in, bathing, walkers, wheelchairs, and caregiver help.",
   path: "/tub-or-shower",
 });
 
@@ -44,7 +46,7 @@ export default function TubOrShowerPage() {
             <div className={`card card--accent ${styles.choice}`}>
               <div className={styles.choiceHead}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name="walk-in-tub" />
+                  <Picture name="walk-in-tub" />
                 </span>
                 <h3>A walk-in tub may suit you if…</h3>
               </div>
@@ -61,7 +63,7 @@ export default function TubOrShowerPage() {
             <div className={`card card--accent ${styles.choice}`}>
               <div className={styles.choiceHead}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name="walk-in-shower" />
+                  <Picture name="walk-in-shower" />
                 </span>
                 <h3>A walk-in shower may suit you if…</h3>
               </div>
@@ -99,13 +101,13 @@ export default function TubOrShowerPage() {
                   </th>
                   <th scope="col">
                     <span className={styles.colHead}>
-                      <Icon name="walk-in-tub" width={28} height={28} aria-hidden="true" />
+                      <Picture name="walk-in-tub" />
                       Walk-in tub
                     </span>
                   </th>
                   <th scope="col">
                     <span className={styles.colHead}>
-                      <Icon name="walk-in-shower" width={28} height={28} aria-hidden="true" />
+                      <Picture name="walk-in-shower" />
                       Walk-in shower
                     </span>
                   </th>
@@ -154,6 +156,14 @@ export default function TubOrShowerPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        slugs={[
+          "is-a-walk-in-tub-worth-it",
+          "tub-to-shower-conversion",
+          "helping-a-parent-bathe-safely",
+        ]}
+      />
 
       <ConsultationCTA
         heading="Let us help you choose"

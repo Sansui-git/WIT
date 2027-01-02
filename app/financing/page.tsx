@@ -5,12 +5,11 @@ import {
   financingPoints,
   fundingPrograms,
   fundingCheckedDate,
-  pricing,
-  showerPriceLabel,
   phoneLink,
   phoneDisplay,
 } from "@/lib/site";
 import Icon from "@/components/Icon";
+import Picture from "@/components/Picture";
 import PageHero from "@/components/PageHero";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import JsonLd from "@/components/JsonLd";
@@ -18,9 +17,9 @@ import { breadcrumbSchema } from "@/lib/structuredData";
 import styles from "./financing.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Financing & Funding",
+  title: "Walk-In Tub Financing & Alberta Funding",
   description:
-    "Ways to pay for a walk-in bathtub or walk-in shower in Alberta: a clear written quote, options to spread the cost, and help with SHARP, the Home Accessibility Tax Credit, and RAMP.",
+    "Ways to pay for a walk-in tub or shower in Alberta: a clear written quote, options to spread the cost, and help with SHARP, the tax credit, and RAMP.",
   path: "/financing",
 });
 
@@ -46,7 +45,7 @@ export default function FinancingPage() {
             {financingPoints.map((p) => (
               <div key={p.title} className={`card card--accent ${styles.point}`}>
                 <span className="icon-badge" aria-hidden="true">
-                  <Icon name={p.icon} />
+                  <Picture name={p.icon} />
                 </span>
                 <div>
                   <h2 className={styles.pointTitle}>{p.title}</h2>
@@ -66,7 +65,7 @@ export default function FinancingPage() {
             <h2 id="programs-heading">Alberta and federal funding for walk-in tubs and showers</h2>
             <div className="rule" />
             <p className="lead">
-              Many Alberta seniors combine these programs. We are glad to help
+              You may be able to use more than one of these. We are glad to help
               you work out which ones may apply and what paperwork you need.
             </p>
           </div>
@@ -76,7 +75,7 @@ export default function FinancingPage() {
               <article key={prog.short} className={`card ${styles.program}`}>
                 <div className={styles.programHead}>
                   <span className="icon-badge" aria-hidden="true">
-                    <Icon name={prog.icon} />
+                    <Picture name={prog.icon} />
                   </span>
                   <div>
                     <p className={styles.kind}>{prog.kind}</p>
@@ -91,6 +90,10 @@ export default function FinancingPage() {
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
+                <Link href={`/guides/${prog.guide}`} className={styles.official}>
+                  Our plain guide to {prog.short}
+                  <Icon name="arrow-right" width={18} height={18} />
+                </Link>
                 <a
                   href={prog.url}
                   className={styles.official}
@@ -125,17 +128,11 @@ export default function FinancingPage() {
           </div>
           <div className="prose">
             <p>
-              Complete, professionally installed walk-in tub projects start
-              from <strong>{pricing.startingPrice}</strong>. Because every
-              bathroom and every tub is different, your final price depends on
-              the model you choose, the options you add, and the work your
-              bathroom needs.
-            </p>
-            <p>
-              Walk-in showers and tub-to-shower conversions are{" "}
-              <strong>{showerPriceLabel}</strong>. The size of the space, the
-              type of entry, and the work your bathroom needs all make a
-              difference.
+              Every bathroom is different, so every price is too. For a walk-in
+              tub, it depends on the model you choose, the options you add, and
+              the work your bathroom needs. For a walk-in shower or a
+              tub-to-shower conversion, it depends on the size of the space, the
+              type of entry, and the work your bathroom needs.
             </p>
             <p>
               After a free in-home consultation, we give you a clear, written
